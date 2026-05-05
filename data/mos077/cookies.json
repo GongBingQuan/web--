@@ -1,0 +1,134 @@
+[
+  {
+    "name": "protocolstr",
+    "value": "aHR0cHM=",
+    "domain": ".mos077.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1778056516,
+    "timestamp": 1777970123820
+  },
+  {
+    "name": "test",
+    "value": "aW5pdA",
+    "domain": ".mos077.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1778056523.723844,
+    "timestamp": 1777970123820
+  },
+  {
+    "name": "box4pwd_notshow_40630672",
+    "value": "NDA2MzA2NzJfTg==",
+    "domain": ".mos077.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1780562111,
+    "timestamp": 1777970123820
+  },
+  {
+    "name": "CookieChk",
+    "value": "WQ",
+    "domain": ".mos077.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1780562112.450711,
+    "timestamp": 1777970123820
+  },
+  {
+    "name": "login_40630672",
+    "value": "MTc3Nzk3MDA1Mg",
+    "domain": ".mos077.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1778056512.451157,
+    "timestamp": 1777970123820
+  },
+  {
+    "name": "iorChgSw",
+    "value": "WQ==",
+    "domain": ".mos077.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1780562116,
+    "timestamp": 1777970123820
+  },
+  {
+    "name": "myGameVer_40630672",
+    "value": "XzIxMTIyOA==",
+    "domain": ".mos077.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1780562120,
+    "timestamp": 1777970123820
+  },
+  {
+    "name": "io_token_7c6a6574-f011-4c9a-abdd-9894a102ccef",
+    "value": "mPIucgGuJHswm//zitY9SGs26cwhlf7hJbQQ2u6GIuo=",
+    "domain": "mpsnare.iesnare.com",
+    "path": "/",
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "None",
+    "expires": 1809506119.17714,
+    "timestamp": 1777970123820
+  },
+  {
+    "name": "fp_token_7c6a6574-f011-4c9a-abdd-9894a102ccef",
+    "value": "Swe8Nhn2VvHRKWQHYcMbyJDrNy9McilEufdN4Gav/mo=",
+    "domain": "sbc.ry00000.com",
+    "path": "/",
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "None",
+    "expires": 1809506119.600495,
+    "timestamp": 1777970123820
+  },
+  {
+    "name": "cu",
+    "value": "Tg==",
+    "domain": ".mos077.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1780562121,
+    "timestamp": 1777970123820
+  },
+  {
+    "name": "cuipv6",
+    "value": "Tg==",
+    "domain": ".mos077.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1780562121,
+    "timestamp": 1777970123820
+  },
+  {
+    "name": "ipv6",
+    "value": "Tg==",
+    "domain": ".mos077.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1780562121,
+    "timestamp": 1777970123820
+  }
+]

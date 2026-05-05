@@ -1,0 +1,15 @@
+{
+  "name": "web-scraper-framework",
+  "version": "1.0.0",
+  "description": "基于 Playwright 的通用 Web 抓取框架 - 每个站点一个 JS 脚本",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "example": "node src/index.js --script src/scripts/example.js",
+    "serve": "node src/index.js --serve",
+    "serve:login": "node src/index.js --serve --url https://m407.mos077.com"
+  },
+  "dependencies": {
+    "playwright": "^1.52.0"
+  }
+}

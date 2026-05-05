@@ -1,0 +1,32 @@
+{
+  "description": "多站点抓取批量配置示例",
+  "concurrency": 3,
+  "jobs": [
+    {
+      "label": "站点A",
+      "script": "src/scripts/batch-site-a.js",
+      "url": "https://httpbin.org",
+      "options": {
+        "waitUntil": "networkidle",
+        "timeout": 30000
+      }
+    },
+    {
+      "label": "站点B",
+      "script": "src/scripts/batch-site-b.js",
+      "url": "https://httpbin.org",
+      "options": {
+        "waitUntil": "networkidle",
+        "timeout": 30000
+      }
+    },
+    {
+      "label": "站点C (失败测试)",
+      "script": "src/scripts/nonexistent.js",
+      "url": "https://httpbin.org",
+      "options": {
+        "waitUntil": "networkidle"
+      }
+    }
+  ]
+}

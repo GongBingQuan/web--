@@ -1,0 +1,200 @@
+[
+  {
+    "name": "X-AB",
+    "value": "9f64bba91d1b4d27aefc45e8773e7f5a",
+    "domain": "sc-static.net",
+    "path": "/scevent.min.js",
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None",
+    "expires": 1778057184.376451,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "pm_geo",
+    "value": "%7B%22geolocation%22%3A%22%7B%5C%22country%5C%22%3A%5C%22HK%5C%22%2C%5C%22flag%5C%22%3A%5C%22%F0%9F%87%AD%F0%9F%87%B0%5C%22%2C%5C%22region%5C%22%3A%5C%22hkg1%5C%22%2C%5C%22latitude%5C%22%3A%5C%2222.2578%5C%22%2C%5C%22longitude%5C%22%3A%5C%22114.1657%5C%22%7D%22%2C%22restricted%22%3A%22false%22%7D",
+    "domain": "polymarket.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": -1,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "pm_viewport",
+    "value": "desktop",
+    "domain": "polymarket.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": -1,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "AMP_MKTG_4572e28e5c",
+    "value": "JTdCJTdE",
+    "domain": ".polymarket.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1809506783,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "AMP_4572e28e5c",
+    "value": "JTdCJTIyZGV2aWNlSWQlMjIlM0ElMjJiMjdlOTViNy02N2RmLTQ2NmUtYWY3Ny03ODk3ODVjZmFmOWMlMjIlMkMlMjJzZXNzaW9uSWQlMjIlM0ExNzc3OTcwNzgzNTc2JTJDJTIyb3B0T3V0JTIyJTNBZmFsc2UlMkMlMjJsYXN0RXZlbnRUaW1lJTIyJTNBMTc3Nzk3MDc4MzU5MiUyQyUyMmxhc3RFdmVudElkJTIyJTNBMiUyQyUyMnBhZ2VDb3VudGVyJTIyJTNBMSUyQyUyMmNvb2tpZURvbWFpbiUyMiUzQSUyMi5wb2x5bWFya2V0LmNvbSUyMiU3RA==",
+    "domain": ".polymarket.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1809506783,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "sports-results",
+    "value": "1777970784.663.92.376574|39421a06fbadf13e8daa69c50c0ffbba",
+    "domain": "sports-api.polymarket.com",
+    "path": "/",
+    "httpOnly": true,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": -1,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "ajs_anonymous_id",
+    "value": "17ee17dc-b13e-42c1-b61e-d253b30a1800",
+    "domain": ".polymarket.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1809506784,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "_gcl_au",
+    "value": "1.1.227336433.1777970784",
+    "domain": ".polymarket.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1785746784,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "_li_dcdm_c",
+    "value": ".polymarket.com",
+    "domain": ".polymarket.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": -1,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "_lc2_fpi",
+    "value": "e13ec2880fa6--01kqvn29zvk8cdnprx0rrahc4k",
+    "domain": ".polymarket.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1812530784.252177,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "_lc2_fpi_js",
+    "value": "e13ec2880fa6--01kqvn29zvk8cdnprx0rrahc4k",
+    "domain": ".polymarket.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": -1,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "_ga_LLH3PPH2FV",
+    "value": "GS2.1.s1777970784$o1$g0$t1777970784$j60$l0$h0",
+    "domain": ".polymarket.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1812530784.417098,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "_ga",
+    "value": "GA1.1.4512043.1777970784",
+    "domain": ".polymarket.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1812530784.417836,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "_scid",
+    "value": "44peyWxa1Q-5tS3UKj93zLifGk5g6UAg",
+    "domain": ".polymarket.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1812185184,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "_scid_r",
+    "value": "44peyWxa1Q-5tS3UKj93zLifGk5g6UAg",
+    "domain": ".polymarket.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1812185184,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "__cf_bm",
+    "value": "T7Dlz0fCVRNlm9qJcFHcyLKbkS0fpBPgFFCmOWLzgb0-1777970784-1.0.1.1-KRJi4_GzD2Z1uQRGafONJM4M1CqZsMc0BexGa95VBSnT8p8sJABo57WtSBQfdvil3JRjnD8Vo_IezZDTUE.EaXtMR4fxJVmEki_fVSVKDHM",
+    "domain": ".polymarket.com",
+    "path": "/",
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "None",
+    "expires": 1777972584.458065,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "_ttp",
+    "value": "3DIXvHg3UonDqMkz4QtLofsD1CD",
+    "domain": ".tiktok.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None",
+    "expires": 1811666787.190873,
+    "timestamp": 1777970788255
+  },
+  {
+    "name": "_dd_s",
+    "value": "logs=1&id=d508c628-9193-43d5-ba17-c63137b78347&created=1777970782750&expire=1777971682793&rum=0",
+    "domain": "auth.magic.link",
+    "path": "/",
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None",
+    "expires": 1777971687,
+    "timestamp": 1777970788255
+  }
+]

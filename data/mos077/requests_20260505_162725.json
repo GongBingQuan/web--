@@ -1,0 +1,366 @@
+[
+  {
+    "url": "https://m407.mos077.com/",
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "responseBody": "[读取响应体失败]"
+  },
+  {
+    "url": "https://m407.mos077.com/",
+    "method": "POST",
+    "body": "detection=Y&sub_doubleLogin=&isapp=&q=&appversion=",
+    "status": 200,
+    "responseBody": "<!DOCTYPE HTML>\n<html lang=\"en\" translate=\"no\">\n<title>Welcome</title>\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name='viewport' content='maximum-scale=1, width=device-width, user-scalable=no, minimum-scale=1.0, viewport-fit=cover'/>\n\t<meta name='theme-color' content='#FFFFFE' />\n\t<meta name=\"referrer\" content=\"no-referrer\">\n\t<script id=\"indexJS\">\ntop.ver = '2026-04-30-bug376_150';\ntop.ls = 'cn';\ntop.langx = 'zh-cn';\ntop.cu_domain = 'scu.niab12345.com';\ntop.cuipv6_domain = 'cuv6.niab12345.com';\ntop.ipv6_domain = 'p1v6.niab12345.com';\ntop.uid = '';\ntop.chg_ad_ph = 'http://hga038.com';\ntop.ad_ip = 'hga038.com';\ntop.isapp = 'N';\ntop.mobile = 'N';\ntop.iovationKey = 'EZACAC';\ntop.blackbox = '';\ntop.login_4pwd_sw = 'Y';\nvar _CHDomain = new Object();\ntop.sub_doubleLogin = 'N';\ntop.aspenbet = 'N';\ntop.cookieEncode = 'Y';\ntop.site = 'EN72';\ntop.mem_2FA_sw = 'Y';\ntop.mem_force_2FA_sw = 'N';\ntop.blackBoxStatus = '';\ntop.iovationCount = 0;\nvar tmpStr = 'https://hgapp0001.com/@https://hgapp0002.com/@ht...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/images/icon_nobet.svg?v0419",
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "responseBody": "<svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M9.53895 3.26612C9.53895 2.89553 9.47105 2.54047 9.33875 2.21012C9.01675 1.40753 8.16625 0.0670588 6.11105 0.00564706V0C6.10571 0 6.10109 0.00073044 6.09656 0.00144828C6.09217 0.00214179 6.08786 0.00282353 6.08305 0.00282353C6.07771 0.00282353 6.07309 0.00209309 6.06856 0.00137525C6.06417 0.000681744 6.05986 0 6.05505 0V0.00564706C3.99915 0.0670588 3.14865 1.40753 2.82735 2.20941C2.69435 2.54047 2.62645 2.89553 2.62645 3.26612V4.34612C1.75285 4.37788 1.05005 5.1 1.05005 5.98871V10.3511C1.05005 11.2602 1.78365 12 2.68525 12H9.48015C10.3817 12 11.1153 11.2602 11.1153 10.3511V5.98871C11.1153 5.1 10.4125 4.37788 9.53895 4.34612V3.26612ZM6.08305 0.709412C7.66435 0.753882 8.37415 1.68988 8.68985 2.47553C8.78925 2.72047 8.83895 2.98659 8.83895 3.26612V4.33977H3.32645V3.26612C3.32645 2.98659 3.37615 2.72047 3.47625 2.47482C3.79125 1.68988 4.50105 0.75...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/images/icon_load.svg",
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\n    <!-- Generator: Sketch 55.1 (78136) - https://sketchapp.com -->\n    <title>Bet Process/bet_status_pending</title>\n    <desc>Created with Sketch.</desc>\n    <g id=\"Icons\" stroke=\"none\" stroke-width=\"1\" fill=\"none\" fill-rule=\"evenodd\">\n        <g id=\"Bet-Process/bet_status_pending\" fill=\"#B86800\" fill-rule=\"nonzero\">\n            <path d=\"M13.0875756,1.63336477 C11.6589114,0.564769988 9.95196256,0 8.15122723,0 C3.65664925,0 0,3.58880855 0,8 C0,12.4111914 3.65664925,16 8.15122723,16 C10.3284753,16 12.3754643,15.1678927 13.9149982,13.6568375 C14.1151273,13.4604213 14.1151273,13.141947 13.9149982,12.9455308 C13.714869,12.7491145 13.3902891,12.7491145 13.1902453,12.9455308 C11.8442636,14.2665409 10.0547177,14.994027 8.15122723,14.994027 C4.22184542,14.994027 1.02498928,11.856565 1.02498928,8 C1.02498928,4.14...(截断)"
+  },
+  {
+    "url": "https://scu.niab12345.com/transform_nl.php?p=loadDomain&type=cu&ver=3268068",
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n<script>\nvar streamid = \"\";\nfunction init(){\n    //window.addEventListener(\"message\", onMessage, false);\n    sendMsg(\"CU_OK\");\n}\n\nfunction sendMsg(msg){\n    echo(\"[cu][sendMsg]\"+ msg);\n    // echo(parent.postMessage);\n    parent.postMessage(msg,\"*\");\n}\n\nfunction showError(msg){\n    sendMsg(\"error,\"+msg);\n}\n\nfunction getTime(){\n    return \"[\"+new Date().toString().substring(16,24)+\"][sub]\";\n}\n\nvar echo = function(msg){\n    outPrint(getTime()+msg);\n}\nvar outPrint = console.log;\n</script>\n</head>\n<body onload=\"init();\">\n</body>\n</html>"
+  },
+  {
+    "url": "https://cuv6.niab12345.com/transform_nl.php?p=loadDomain&type=cuipv6&ver=9476993",
+    "method": "GET",
+    "body": null,
+    "status": null,
+    "responseBody": null
+  },
+  {
+    "url": "https://p1v6.niab12345.com/transform_nl.php?p=loadDomain&type=ipv6&ver=6021152",
+    "method": "GET",
+    "body": null,
+    "status": null,
+    "responseBody": null
+  },
+  {
+    "url": "https://m407.mos077.com/transform_nl.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=service_mainget&ver=2026-04-30-bug376_150&&langx=zh-cn&login=N",
+    "status": 200,
+    "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><serverresponse><code>619</code><urgent_sw>N</urgent_sw><emergency_sw>N</emergency_sw><maintain_sw>N</maintain_sw><maintain_time>2026-04-30 13:00:00~15:00:00</maintain_time><clean_data_sw>N</clean_data_sw><clean_data_time>12:50:00</clean_data_time><isException>N</isException><myGame_sw>Y</myGame_sw><mem_force_2FA_sw>N</mem_force_2FA_sw><mem_2FA_sw>Y</mem_2FA_sw><forecast_sw>Y</forecast_sw><now_time>2026-05-05 04:26:57</now_time><sleepLevel>2</sleepLevel><gmt>-4</gmt></serverresponse>"
+  },
+  {
+    "url": "https://m407.mos077.com/transform_nl.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=alert_msg&ver=2026-04-30-bug376_150&langx=zh-cn&uid=undefined",
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name='viewport' content='maximum-scale=1, width=device-width, user-scalable=no, minimum-scale=1.0, viewport-fit=cover'/>\n\t<title>popup</title>\n\t<script id=\"homeJS\">\ntop.ver = '2026-04-30-bug376_150';\nfunction alert_msg(_win,_dom){var _self=this;var win=_win;var dom=_dom;var parentClass;var classname=\"alert_msg\";var util;var divBoxAll=new Array(\"alert_ok\",\"C_alert_ok\",\"alert_confirm\",\"C_alert_confirm\",\"info_pop\",\"R_info_pop\",\"alert_kick\");var divBoxOther=new Array(\"C_alert_ok\",\"C_alert_confirm\",\"alert_kick\");var divBox2=new Array(\"message_pop\",\"message_pop_nobtn\",\"message_pop_bef\");var _mc;var popTimer=new Object;var poptimer_sec=2E3;var mainStatement_sw=false;var alert_confirm_sw=false;var alert_ok_sw=\nfalse;var BetFantasy_sw=false;var FantasyTeamAry=new Array(\"teamA\",\"teamB\",\"teamC\",\"teamD\");var myhash={};_self.init=function(){obj_ids=\",ok_btn,C_ok_btn,no_btn,yes_btn,C_no_btn,C_yes_btn,message_ok,message_ok_bef,kic...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform_nl.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=system_msg&ver=2026-04-30-bug376_150&langx=zh-cn&uid=undefined",
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name='viewport' content='maximum-scale=1, width=device-width, user-scalable=no, minimum-scale=1.0, viewport-fit=cover'/>\n\t<title>popup</title>\n\t<script id=\"homeJS\">\ntop.ver = '2026-04-30-bug376_150';\nfunction system_msg(_win,_dom){var _self=this;var win=_win;var dom=_dom;var parentClass;var classname=\"system_msg\";var util;var _mc;var keepStyle={};var popTimer=new Object;var toasttime;var removetime;var poptimer_sec=3E3;var myhash={};_self.init=function(){obj_ids=\"close_alert_msgsystem,C_alert_ok_system,C_msg_ok_system,C_ok_btn_system,system_popup,\";_mc=util.getObjAry(dom.getElementById(\"system_show\"),obj_ids)};_self.setParentclass=function(_parentclass){parentClass=_parentclass;util=parentClass.getThis(\"util\")};\n_self.getThis=function(varible){if(!myhash[varible]){var msg=\"no myhash[\"+varible+\"]\";util.writeLog(classname,msg)}return myhash[varible]};_self.showMsg=function(param){var sb=window.pageYOffset||document.do...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform_nl.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=login&ver=2026-04-30-bug376_150&langx=zh-cn&uid=undefined",
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name='viewport' content='maximum-scale=1, width=device-width, user-scalable=no, minimum-scale=1.0, viewport-fit=cover'/>\n\t<title>login</title>\n\t<script id=\"loginJS\">\nvar iovation_Proxy= 'http://sbc.ry00000.com';\nvar iovationURL= 'http://sbc.ry00000.com/iovation/iovation.html?webProtocal=http&webDomain=m407.mos077.com';\ntop.iovationKey = 'EZACAC';\nfunction parseHTML(html){var _self=this;var divObj=document.createElement(\"div\");divObj.innerHTML=\"<body>\"+html+\"</body>\";_self.getTag=function(tagID,divobj){if(divobj==undefined)divobj=divObj;var retobj=new Array;var children=divobj.getElementsByTagName(\"*\");for(var i=0;i<children.length;i++)if(children[i].tagName.toUpperCase()==tagID.toUpperCase())retobj.push(children[i]);return retobj};_self.getChildren=function(){return divObj.children};_self.getObj=function(tagID,divobj){if(divobj==undefined)divobj=\ndivObj;var obj=null;try{obj=divobj.getElementsByTagName(\"*\")[tagID]}ca...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform_nl.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=icon_all&ver=2026-04-30-bug376_150&langx=zh-cn&uid=undefined",
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<title>Document</title>\n</head>\n<body>\n\t<div>\n\t\t<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" style=\"display: none;\">\n\t\t\t<!-- comman -->\n\t\t\t<symbol viewBox=\"0 0 14 14\" id=\"icon_close\"><path d=\"M7,6.2l6-6c0.2-0.2,0.6-0.2,0.8,0s0.2,0.6,0,0.8l-6,6l6,6c0.2,0.2,0.2,0.6,0,0.8s-0.6,0.2-0.8,0l-6-6l-6,6c-0.2,0.2-0.6,0.2-0.8,0s-0.2-0.6,0-0.8l6-6l-6-6C0,0.8,0,0.4,0.1,0.2s0.6-0.2,0.8,0L7,6.2z\"/></symbol>\n\t\t\t<symbol viewBox=\"0 0 12 12\" id=\"icon_close_bold\"><path d=\"M5.9316 8.06751C5.38696 8.65019 4.88237 9.20283 4.36377 9.73746C3.81913 10.3001 3.26248 10.8528 2.70183 11.4014C1.95095 12.1383 1.08795 12.1963 0.4472 11.5596C-0.19555 10.9228 -0.14349 10.0478 0.591368 9.30695C1.53046 8.35985 2.47757 7.41875 3.41867 6.47565C3.55883 6.33549 3.69098 6.18932 3.8732 5.99709C3.31655 5.43443 2.78192 4.8918 2.2453 4.35317C1.68064 3.78651 1.10797 3.22586 0.547316 2.65519C-0.147494 1.94236 -0.181534 1.05733 0.455...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/style/popup.css?ver=2026-04-30-bug376_150",
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "responseBody": "\t/*\n\t.mask_popup{\n\t\tposition: absolute;\n\t\ttop: 0;\n\t\tleft: 0;\n\t\twidth: 100%;\n\t\theight: 0;\n\t\topacity: 0;\n\t\tbackground: rgba(0,0,0,0.32);\n\t\ttransition: opacity 0.3s ease;\n\t}\n\t.on>.mask_popup{\n\t\topacity: 1;\n\t\theight: 100%;\n\t}\n\t*/\n\n\t.box_help_btn{\n\t\tdisplay: flex;\n\t\twidth: 100%;\n\t\tmargin-bottom: 0;\n\t\tpadding: 0 16px;\n\t\talign-items: center;\n\t\tjustify-content: space-between;\n\t}\n\t.box_help_btn .btn_cancel{\n\t\tmargin-right: 16px;\n\t}\n\t.box_help_pwd .btn_cancel,\n\t.box_help_pwd .btn_next,\n\t.box_help_pwd .btn_submit,\n\t.box_help_pwd .btn_safecode{\n\t\tdisplay: inline-block;\n\t\twidth: 100%;\n\t\theight: 48px;\n\t\tline-height: 48px;\n\t\tflex: 1 1 auto;\n\t\ttext-align: center;\n\t\tfont-size: 14px;\n\t\tfont-weight: 600;\n\t\tborder-radius: 4px;\n\t\tcolor: #fff;\n\t}\n\t.btn_submit{\n\t    color: #fff;\n\t    display: block;\n\t    width: 100%;\n\t    height: 48px;\n\t    line-height: 48px;\n\t    border-radius: 4px;\n\t    font-size: 14px;\n\t    font-weight: 600;\n\t    text-align: center;\n\t    -webkit-box-flex: 1;\n\t    background: #19805c;\n\t   ...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/style/login.css?ver=2026-04-30-bug376_150",
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "responseBody": "/* login.html edit 19/08/06 */\r\ni>svg{\r\n\tdisplay: block;\r\n\twidth: 100%;\r\n\theight: 100%;\r\n}\r\ninput[type=\"text\"]{\r\n\ttransform: translate3d(0, 0, 0);\r\n}\r\ninput[type=\"button\"]{\r\n\tcursor: pointer;\r\n}\r\n.login{\r\n\tbackground: #f5f5f5;\r\n}\r\n.bg_login{\r\n\twidth: 100%;\r\n\tmin-height: 100%;\r\n\tpadding-bottom: 16px;\r\n\tbackground: #f5f5f5;\r\n\tflex: none;\r\n\tmin-height: 100dvh;\r\n\t/*\r\n\tbackground: url('../images/bg_login.jpg') no-repeat;\r\n\tbackground-position: center 56px;\r\n\t*/\r\n}\r\n.ios15 .bg_login{\r\n\theight: -webkit-fit-content;\r\n\tpadding-bottom: calc(env(safe-area-inset-bottom) + 16px);\r\n}\r\n.box_language{\r\n\twidth: 100%;\r\n\theight: 56px;\r\n\tline-height: 56px;\r\n\ttext-align: center;\r\n\tfont-size: 14px;\r\n\tbackground: #503f32;\r\n}\r\n.btn_language{\r\n\tdisplay: inline-block;\r\n\twidth: 33.33%;\r\n\theight: 100%;\r\n\tmax-width: 107px;\r\n\tmargin-right: -4px;\r\n\tcursor: pointer;\r\n\tcolor: rgba(255, 255, 255, 0.72);\r\n\ttransition: all 0.3s ease;\r\n}\r\n.btn_language.on{\r\n\tcolor: #debb69;\r\n}\r\n.icon_login{\r\n\tdisplay: block;\r\n\twidth: 55px...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/images/icon_check.svg",
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "responseBody": "<svg xmlns=\"http://www.w3.org/2000/svg\" xml:space=\"preserve\" width=\"18\" height=\"18\" style=\"enable-background:new 0 0 18 18\"><path d=\"M9 0c5 0 9 4 9 9s-4 9-9 9-9-4-9-9 4-9 9-9zm2.8 6.5-3.6 3.9-1.5-1.5a1 1 0 0 0-1.4 0 1 1 0 0 0 0 1.4l2.1 2.4c.2.2.4.3.7.3.3 0 .5-.1.7-.3L13.1 8c.4-.4.4-1 0-1.4-.3-.5-1-.5-1.3-.1z\" style=\"fill:#33997a\"/></svg>"
+  },
+  {
+    "url": "https://m407.mos077.com/images/icon_close_b.svg",
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "responseBody": "<svg xmlns=\"http://www.w3.org/2000/svg\" xml:space=\"preserve\" width=\"16\" height=\"16\" style=\"enable-background:new 0 0 16 16\"><path d=\"m8 7.2 6-6c.2-.2.6-.2.8 0s.2.6 0 .8l-6 6 6 6c.2.2.2.6 0 .8s-.6.2-.8 0l-6-6-6 6c-.2.2-.6.2-.8 0s-.2-.6 0-.8l6-6-6-6c-.2-.2-.2-.6 0-.8s.6-.2.8 0l6 6z\" style=\"fill-rule:evenodd;clip-rule:evenodd;fill-opacity:.4\"/></svg>"
+  },
+  {
+    "url": "https://m407.mos077.com/images/img_ip_cn.png",
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "responseBody": "[二进制数据, content-type: image/png]"
+  },
+  {
+    "url": "https://m407.mos077.com/images/icon_chrome.svg",
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "responseBody": "<svg xmlns=\"http://www.w3.org/2000/svg\" xml:space=\"preserve\" id=\"圖層_1\" x=\"0\" y=\"0\" style=\"enable-background:new 0 0 56 112\" version=\"1.1\" viewBox=\"0 0 56 112\"><style>.st0{fill:#fff}.st1{fill:#f2f2f2}.st3,.st7{fill-rule:evenodd;clip-rule:evenodd;fill:#c5bfba}.st7{fill:#503f32}</style><circle cx=\"27.8\" cy=\"27.8\" r=\"27.8\" class=\"st0\"/><circle cx=\"26.9\" cy=\"27\" r=\"19.4\" class=\"st1\"/><path d=\"m55.5 27.8-.1-2.5-12-12-31.5 28.8 13.3 13.3 2.5.1a27.7 27.7 0 0 0 27.8-27.7z\" class=\"st1\"/><path d=\"m17.1 25-6.2-10.7a21.5 21.5 0 0 1 35.3 2.4H27.7c-5.1.1-9.4 3.6-10.6 8.3z\" style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#b7aea9\"/><path d=\"M35.5 19.9h12.3A21.5 21.5 0 0 1 28 49.3L36.8 34c1.2-1.8 2-3.9 2-6.3 0-3-1.3-5.8-3.3-7.8z\" class=\"st3\"/><path d=\"M19.9 27.8a7.8 7.8 0 1 1 15.6 0 7.8 7.8 0 0 1-15.6 0z\" class=\"st3\"/><path d=\"M30.7 38.4 24.5 49A21.4 21.4 0 0 1 9.1 17.3l8.8 15.2c1.8 3.7 5.6 6.3 10 6.3.9 0 1.9-.2 2.8-.4z\" style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#a59a93\"/><circle cx=\"28\" cy=\"84.2\"...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/images/icon_safari.svg",
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "responseBody": "<svg xmlns=\"http://www.w3.org/2000/svg\" xml:space=\"preserve\" id=\"圖層_1\" x=\"0\" y=\"0\" style=\"enable-background:new 0 0 56 112\" version=\"1.1\" viewBox=\"0 0 56 112\"><style>.st0{fill:#fff}.st1{fill:#f2f2f2}.st3{fill:#e0e0e0}.st6,.st7,.st8{fill:#e1dddb}.st7,.st8{opacity:.584;enable-background:new}.st8{fill:#fff}.st14{fill:#86786d}</style><circle cx=\"27.8\" cy=\"27.8\" r=\"27.8\" class=\"st0\"/><path d=\"M55.5 27.8c0-.9 0-1.7-.1-2.5l-12-12-31.5 28.8 13.3 13.3c.8.1 1.7.1 2.5.1 15.4 0 27.8-12.4 27.8-27.7z\" class=\"st1\"/><circle cx=\"27.8\" cy=\"27.8\" r=\"21.4\" style=\"fill:#d7d7d7\"/><path d=\"M27.8 6.4c-.1 0-.1 0 0 0v42.7c11.8 0 21.4-9.6 21.4-21.4C49.1 16 39.5 6.4 27.8 6.4z\" class=\"st3\"/><circle cx=\"27.8\" cy=\"27.8\" r=\"19\" style=\"fill:#a59a93\"/><path d=\"M27.8 8.8c-.1 0-.1 0 0 0v37.9c10.5 0 19-8.5 19-19-.1-10.4-8.6-18.9-19-18.9z\" style=\"fill:#b7aea9\"/><path d=\"M26.7 9.7h2.2V13h-2.2z\" class=\"st0\"/><path d=\"M27.7 9.7h1.1V13h-1.1z\" class=\"st6\"/><path d=\"M26.7 42.6h2.2v3.3h-2.2z\" class=\"st0\"/><path d=\"M27.7 42.6h1.1v...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/images/icon_firefox.svg",
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "responseBody": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!-- Generator: Adobe Illustrator 23.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->\n<svg version=\"1.1\" id=\"圖層_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\"\n\t viewBox=\"0 0 56 112\" style=\"enable-background:new 0 0 56 112;\" xml:space=\"preserve\">\n<style type=\"text/css\">\n\t.st0{fill:#FFFFFF;}\n\t.st1{fill:#F2F2F2;}\n\t.st2{fill:#FAF3EE;}\n\t.st3{fill:#E7DFD9;}\n\t.st4{fill:#B9B4B1;}\n\t.st5{fill:#DA5F27;}\n\t.st6{fill:#B0AAA6;}\n\t.st7{fill:#CDC9C7;}\n\t.st8{fill:#A59A93;}\n\t.st9{fill:#635953;}\n\t.st10{fill:#EFEBE8;}\n\t.st11{fill:#7A695C;}\n\t.st12{fill:#503F32;}\n</style>\n<g>\n\t<ellipse class=\"st0\" cx=\"28\" cy=\"27.9\" rx=\"28\" ry=\"27.9\"/>\n\t<path class=\"st1\" d=\"M56,27.9c0-0.2,0-0.5,0-0.7L41.5,12.8L25.7,25.3L11.8,11.5l-0.7,1.8l2.6,28.9l13.8,13.8c0.2,0,0.3,0,0.5,0\n\t\tC43.5,55.9,56,43.4,56,27.9z\"/>\n\t<ellipse class=\"st2\" cx=\"27.7\" cy=\"27.5\" rx=\"20.2\" ry=\"20.2\"/>\n\t<path class=\"st3\" d=\"M47.9,27.5c0-11.1-8.9-20-20-20.2v40.4C3...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform_nl.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=chk_login&langx=zh-cn&ver=2026-04-30-bug376_150&username=cabx100A&password=cabx100A001&app=N&auto=EZACAC&userAgent=TW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEzMC4wLjAuMCBTYWZhcmkvNTM3LjM2",
+    "status": 200,
+    "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><serverresponse><status>200</status><msg>100</msg><code_message></code_message><username>cabx100</username><mid>40630672</mid><uid>i5rn5seernm40630672l8316473b1</uid><passwd_safe>cabx100A</passwd_safe><ltype>3</ltype><currency>RMB</currency><odd_f>H,M,I,E</odd_f><pay_type>1</pay_type><blackBoxStatus>N</blackBoxStatus><sw_2fa>noData</sw_2fa><editdate>noData</editdate><domain>199.26.100.165</domain><t_link>BAD</t_link></serverresponse>"
+  },
+  {
+    "url": "https://m407.mos077.com/transform_nl.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=memSet&ver=2026-04-30-bug376_150&uid=i5rn5seernm40630672l8316473b1&langx=zh-cn&action=check",
+    "status": 200,
+    "responseBody": "{\"passcode\":\"6161\",\"annIsRead\":\"Y\",\"ann2FAReadDate\":\"noData\",\"notice\":\"202404\"}"
+  },
+  {
+    "url": "https://m407.mos077.com/transform_nl.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=check_login_domain&ver=2026-04-30-bug376_150&username=cabx100&uid=i5rn5seernm40630672l8316473b1&langx=zh-cn&code=663",
+    "status": null,
+    "responseBody": null
+  },
+  {
+    "url": "https://m407.mos077.com/transform_nl.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=check_login_domain&ver=2026-04-30-bug376_150&username=cabx100&uid=i5rn5seernm40630672l8316473b1&langx=zh-cn&code=663",
+    "status": 200,
+    "responseBody": "[读取响应体失败]"
+  },
+  {
+    "url": "https://scu.niab12345.com/transform.php?p=loadDomain&type=cu&ver=7896188",
+    "method": "GET",
+    "body": null,
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n<script>\nvar streamid = \"\";\nfunction init(){\n    //window.addEventListener(\"message\", onMessage, false);\n    sendMsg(\"CU_OK\");\n}\n\nfunction sendMsg(msg){\n    echo(\"[cu][sendMsg]\"+ msg);\n    // echo(parent.postMessage);\n    parent.postMessage(msg,\"*\");\n}\n\nfunction showError(msg){\n    sendMsg(\"error,\"+msg);\n}\n\nfunction getTime(){\n    return \"[\"+new Date().toString().substring(16,24)+\"][sub]\";\n}\n\nvar echo = function(msg){\n    outPrint(getTime()+msg);\n}\nvar outPrint = console.log;\n</script>\n</head>\n<body onload=\"init();\">\n</body>\n</html>"
+  },
+  {
+    "url": "https://cuv6.niab12345.com/transform.php?p=loadDomain&type=cuipv6&ver=3822414",
+    "method": "GET",
+    "body": null,
+    "status": null,
+    "responseBody": null
+  },
+  {
+    "url": "https://p1v6.niab12345.com/transform.php?p=loadDomain&type=ipv6&ver=1116216",
+    "method": "GET",
+    "body": null,
+    "status": null,
+    "responseBody": null
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=alert_msg&ver=2026-04-30-bug376_150&langx=zh-cn&uid=i5rn5seernm40630672l8316473b1",
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name='viewport' content='maximum-scale=1, width=device-width, user-scalable=no, minimum-scale=1.0, viewport-fit=cover'/>\n\t<title>popup</title>\n\t<script id=\"homeJS\">\ntop.ver = '2026-04-30-bug376_150';\nfunction alert_msg(_win,_dom){var _self=this;var win=_win;var dom=_dom;var parentClass;var classname=\"alert_msg\";var util;var divBoxAll=new Array(\"alert_ok\",\"C_alert_ok\",\"alert_confirm\",\"C_alert_confirm\",\"info_pop\",\"R_info_pop\",\"alert_kick\");var divBoxOther=new Array(\"C_alert_ok\",\"C_alert_confirm\",\"alert_kick\");var divBox2=new Array(\"message_pop\",\"message_pop_nobtn\",\"message_pop_bef\");var _mc;var popTimer=new Object;var poptimer_sec=2E3;var mainStatement_sw=false;var alert_confirm_sw=false;var alert_ok_sw=\nfalse;var BetFantasy_sw=false;var FantasyTeamAry=new Array(\"teamA\",\"teamB\",\"teamC\",\"teamD\");var myhash={};_self.init=function(){obj_ids=\",ok_btn,C_ok_btn,no_btn,yes_btn,C_no_btn,C_yes_btn,message_ok,message_ok_bef,kic...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=system_msg&ver=2026-04-30-bug376_150&langx=zh-cn&uid=i5rn5seernm40630672l8316473b1",
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name='viewport' content='maximum-scale=1, width=device-width, user-scalable=no, minimum-scale=1.0, viewport-fit=cover'/>\n\t<title>popup</title>\n\t<script id=\"homeJS\">\ntop.ver = '2026-04-30-bug376_150';\nfunction system_msg(_win,_dom){var _self=this;var win=_win;var dom=_dom;var parentClass;var classname=\"system_msg\";var util;var _mc;var keepStyle={};var popTimer=new Object;var toasttime;var removetime;var poptimer_sec=3E3;var myhash={};_self.init=function(){obj_ids=\"close_alert_msgsystem,C_alert_ok_system,C_msg_ok_system,C_ok_btn_system,system_popup,\";_mc=util.getObjAry(dom.getElementById(\"system_show\"),obj_ids)};_self.setParentclass=function(_parentclass){parentClass=_parentclass;util=parentClass.getThis(\"util\")};\n_self.getThis=function(varible){if(!myhash[varible]){var msg=\"no myhash[\"+varible+\"]\";util.writeLog(classname,msg)}return myhash[varible]};_self.showMsg=function(param){var sb=window.pageYOffset||document.do...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=login&ver=2026-04-30-bug376_150&langx=zh-cn&uid=i5rn5seernm40630672l8316473b1",
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name='viewport' content='maximum-scale=1, width=device-width, user-scalable=no, minimum-scale=1.0, viewport-fit=cover'/>\n\t<title>login</title>\n\t<script id=\"loginJS\">\nvar iovation_Proxy= 'http://sbc.ry00000.com';\nvar iovationURL= 'http://sbc.ry00000.com/iovation/iovation.html?webProtocal=http&webDomain=m407.mos077.com';\ntop.iovationKey = 'EZACAC';\nfunction parseHTML(html){var _self=this;var divObj=document.createElement(\"div\");divObj.innerHTML=\"<body>\"+html+\"</body>\";_self.getTag=function(tagID,divobj){if(divobj==undefined)divobj=divObj;var retobj=new Array;var children=divobj.getElementsByTagName(\"*\");for(var i=0;i<children.length;i++)if(children[i].tagName.toUpperCase()==tagID.toUpperCase())retobj.push(children[i]);return retobj};_self.getChildren=function(){return divObj.children};_self.getObj=function(tagID,divobj){if(divobj==undefined)divobj=\ndivObj;var obj=null;try{obj=divobj.getElementsByTagName(\"*\")[tagID]}ca...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=icon_all&ver=2026-04-30-bug376_150&langx=zh-cn&uid=i5rn5seernm40630672l8316473b1",
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<title>Document</title>\n</head>\n<body>\n\t<div>\n\t\t<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" style=\"display: none;\">\n\t\t\t<!-- comman -->\n\t\t\t<symbol viewBox=\"0 0 14 14\" id=\"icon_close\"><path d=\"M7,6.2l6-6c0.2-0.2,0.6-0.2,0.8,0s0.2,0.6,0,0.8l-6,6l6,6c0.2,0.2,0.2,0.6,0,0.8s-0.6,0.2-0.8,0l-6-6l-6,6c-0.2,0.2-0.6,0.2-0.8,0s-0.2-0.6,0-0.8l6-6l-6-6C0,0.8,0,0.4,0.1,0.2s0.6-0.2,0.8,0L7,6.2z\"/></symbol>\n\t\t\t<symbol viewBox=\"0 0 12 12\" id=\"icon_close_bold\"><path d=\"M5.9316 8.06751C5.38696 8.65019 4.88237 9.20283 4.36377 9.73746C3.81913 10.3001 3.26248 10.8528 2.70183 11.4014C1.95095 12.1383 1.08795 12.1963 0.4472 11.5596C-0.19555 10.9228 -0.14349 10.0478 0.591368 9.30695C1.53046 8.35985 2.47757 7.41875 3.41867 6.47565C3.55883 6.33549 3.69098 6.18932 3.8732 5.99709C3.31655 5.43443 2.78192 4.8918 2.2453 4.35317C1.68064 3.78651 1.10797 3.22586 0.547316 2.65519C-0.147494 1.94236 -0.181534 1.05733 0.455...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=memSet&ver=2026-04-30-bug376_150&uid=i5rn5seernm40630672l8316473b1&langx=zh-cn&action=check",
+    "status": 200,
+    "responseBody": "{\"passcode\":\"6161\",\"annIsRead\":\"Y\",\"ann2FAReadDate\":\"noData\",\"notice\":\"202404\"}"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=service_mainget&ver=2026-04-30-bug376_150&&langx=zh-cn&login=N",
+    "status": 200,
+    "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><serverresponse><code>619</code><urgent_sw>N</urgent_sw><emergency_sw>N</emergency_sw><maintain_sw>N</maintain_sw><maintain_time>2026-04-30 13:00:00~15:00:00</maintain_time><clean_data_sw>N</clean_data_sw><clean_data_time>12:50:00</clean_data_time><isException>N</isException><myGame_sw>Y</myGame_sw><mem_force_2FA_sw>N</mem_force_2FA_sw><mem_2FA_sw>Y</mem_2FA_sw><forecast_sw>Y</forecast_sw><now_time>2026-05-05 04:27:21</now_time><sleepLevel>2</sleepLevel><gmt>-4</gmt></serverresponse>"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=footer&ver=2026-04-30-bug376_150&langx=zh-cn&uid=i5rn5seernm40630672l8316473b1",
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name='viewport' content='maximum-scale=1, width=device-width, user-scalable=no, minimum-scale=1.0, viewport-fit=cover'/>\n\t<title>footer</title>\n\t<script id=\"footerJS\">\nfunction footer(_win,_dom,_post){var _self=this;var win=_win;var dom=_dom;var postHash=_post;var parentClass;var util=new win.Util(win,dom);var _mc=new Object;var langx_ary=new Array(\"zh-cn\",\"zh-tw\",\"en-us\");var timetype_ary=new Array(\"sysTime\",\"devTime\");var chg_lang_sw=\"Y\";var chg_timetype_sw=\"Y\";var classname=\"footer\";var LS;var myhash={};var todayTimeAry=new Array(\"history_data\",\"today_wagers\",\"history_view\",\"message\",\"credit_logs\",\"list_tv\");var stimer=0;var basetime=\"\";var datetime=\"\";var timeAry=\n[];var config_set;var page=\"\";var pageTS=0;var footerPage_ary=new Array(\"footer_live\",\"footer_hot\",\"footer_today\",\"footer_soon\",\"footer_early\",\"footer_outrights\",\"footer_tv\",\"footer_features_new\",\"footer_help_faq\",\"footer_help_sys\",\"footer_help_term\",\"...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=bottom&ver=2026-04-30-bug376_150&langx=zh-cn&uid=i5rn5seernm40630672l8316473b1",
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name='viewport' content='maximum-scale=1, width=device-width, user-scalable=no, minimum-scale=1.0, viewport-fit=cover'/>\n\t<title>nav menu</title>\n\t<script id=\"bottomJS\">\nfunction parseHTML(html){var _self=this;var divObj=document.createElement(\"div\");divObj.innerHTML=\"<body>\"+html+\"</body>\";_self.getTag=function(tagID,divobj){if(divobj==undefined)divobj=divObj;var retobj=new Array;var children=divobj.getElementsByTagName(\"*\");for(var i=0;i<children.length;i++)if(children[i].tagName.toUpperCase()==tagID.toUpperCase())retobj.push(children[i]);return retobj};_self.getChildren=function(){return divObj.children};_self.getObj=function(tagID,divobj){if(divobj==undefined)divobj=\ndivObj;var obj=null;try{obj=divobj.getElementsByTagName(\"*\")[tagID]}catch(e){obj=null}return obj};_self.remove=function(){divObj=null};_self.removeMC=function(){}};\n\nfunction xmlNode(root){_self=this;_self.Root=root;parentNode=_self.Root[0];_self.ge...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=order&ver=2026-04-30-bug376_150&langx=zh-cn&uid=i5rn5seernm40630672l8316473b1",
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html>\n\t<head>\n\t\t<meta http-equiv=\"Content-type\" content=\"text/html; charset=UTF-8\">\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover\">\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"ie=edge\">\n\t\t<script>\nfunction parseHTML(html){var _self=this;var divObj=document.createElement(\"div\");divObj.innerHTML=\"<body>\"+html+\"</body>\";_self.getTag=function(tagID,divobj){if(divobj==undefined)divobj=divObj;var retobj=new Array;var children=divobj.getElementsByTagName(\"*\");for(var i=0;i<children.length;i++)if(children[i].tagName.toUpperCase()==tagID.toUpperCase())retobj.push(children[i]);return retobj};_self.getChildren=function(){return divObj.children};_self.getObj=function(tagID,divobj){if(divobj==undefined)divobj=\ndivObj;var obj=null;try{obj=divobj.getElementsByTagName(\"*\")[tagID]}catch(e){obj=null}return obj};_self.remove=function(){divObj=null};_self.removeMC=function(){}};\n\nfunction xmlNode(root){_self=this;_self.Root=...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=header&ver=2026-04-30-bug376_150&langx=zh-cn&uid=i5rn5seernm40630672l8316473b1",
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name='viewport' content='maximum-scale=1, width=device-width, user-scalable=no, minimum-scale=1.0, viewport-fit=cover'/>\n\t<title>header</title>\n\t<script id=\"headerJS\">\nfunction parseHTML(html){var _self=this;var divObj=document.createElement(\"div\");divObj.innerHTML=\"<body>\"+html+\"</body>\";_self.getTag=function(tagID,divobj){if(divobj==undefined)divobj=divObj;var retobj=new Array;var children=divobj.getElementsByTagName(\"*\");for(var i=0;i<children.length;i++)if(children[i].tagName.toUpperCase()==tagID.toUpperCase())retobj.push(children[i]);return retobj};_self.getChildren=function(){return divObj.children};_self.getObj=function(tagID,divobj){if(divobj==undefined)divobj=\ndivObj;var obj=null;try{obj=divobj.getElementsByTagName(\"*\")[tagID]}catch(e){obj=null}return obj};_self.remove=function(){divObj=null};_self.removeMC=function(){}};\n\nfunction xmlNode(root){_self=this;_self.Root=root;parentNode=_self.Root[0];_self.getP...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=right_panel&ver=2026-04-30-bug376_150&langx=zh-cn&uid=i5rn5seernm40630672l8316473b1",
+    "status": 200,
+    "responseBody": "<html lang=\"en\"><head>\n\t<meta charset=\"UTF-8\">\n\t<meta name=\"viewport\" content=\"maximum-scale=1, width=device-width, user-scalable=no, minimum-scale=1.0, viewport-fit=cover\">\n\t<title>右面板</title>\n\t<script id=\"homeJS\">\nfunction config_set(){var _self=this;var parentClass;var ConfigAry;_self.init=function(){ConfigAry=_self.set()};_self.set=function(){var ary=new Object;ary[\"SCROLLHIDE_SW\"]=true;ary[\"CONFIG_BASE\"]=1E3;ary[\"GTYPEARY\"]=new Array(\"FT\",\"BK\",\"ES\",\"TN\",\"VB\",\"BM\",\"TT\",\"BS\",\"SK\",\"OP\");ary[\"SHOWTYPEARY\"]=new Array(\"live\",\"today\",\"early\");ary[\"RTYPEARY\"]=new Array(\"rb\",\"r\",\"r\");ary[\"RMB\"]=new Array(\"100\",\"500\",\"1,000\");ary[\"HKD\"]=new Array(\"100\",\"500\",\"1,000\");ary[\"USD\"]=new Array(\"10\",\"50\",\"100\");ary[\"MYR\"]=\nnew Array(\"50\",\"200\",\"500\");ary[\"SGD\"]=new Array(\"20\",\"50\",\"100\");ary[\"THB\"]=new Array(\"50\",\"1,000\",\"2,000\");ary[\"GBP\"]=new Array(\"10\",\"50\",\"100\");ary[\"JPY\"]=new Array(\"500\",\"1,000\",\"5,000\");ary[\"EUR\"]=new Array(\"10\",\"50\",\"100\");ary[\"IDR\"]=new Array(\"100,000\",\"250,000\",\"500,000\"...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=home&ver=2026-04-30-bug376_150&langx=zh-cn&uid=i5rn5seernm40630672l8316473b1",
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n\t<meta charset=\"UTF-8\">\r\n\t<meta name='viewport' content='maximum-scale=1, width=device-width, user-scalable=no, minimum-scale=1.0, viewport-fit=cover'/>\r\n\t<title>home page</title>\r\n\t<script id=\"homeJS\">\ntop.homePage_sw = 'Y';\nfunction Util(_win,_dom){var _self=this;var win=_win;var dom=_dom;var parentClass;var config_set;var LS;var fixY=15;_self.init=function(){};_self.setParentclass=function(_parentclass){parentClass=_parentclass;LS=parentClass.getThis(\"LS\");config_set=parentClass.getThis(\"config_set\")};_self.getThis=function(varible){return eval(varible)};_self.addEvent=function(targetObj,eventName,fun,parObj){try{var retFun=function(e){fun(e,parObj)};if(targetObj.eventName==null)targetObj.eventName=new Array;else _self.removeEvent(targetObj,\neventName);targetObj.eventName[eventName]=retFun;targetObj.addEventListener(eventName,retFun,false)}catch(ex){try{targetObj.attachEvent(\"on\"+eventName,retFun);if(targetObj.eventName==null)targetObj.even...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=get_specialGame_count&uid=i5rn5seernm40630672l8316473b1&ver=2026-04-30-bug376_150&langx=zh-cn&mode=header_check",
+    "status": 200,
+    "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><serverresponse sip=\"74.11\"><code>637</code><systime>2026-05-05 04:27:13</systime><group_count>0</group_count><FS>2</FS><FS_cup_team><team id=\"122819\">25</team><team id=\"122821\">0</team><team id=\"122817\">0</team><team id=\"122866\">17</team><team id=\"122882\">0</team><team id=\"122881\">0</team><team id=\"122825\">0</team><team id=\"122883\">0</team><team id=\"122828\">0</team><team id=\"122878\">0</team><team id=\"122895\">0</team><team id=\"128101\">0</team><team id=\"122933\">0</team><team id=\"122841\">14</team><team id=\"122833\">16</team><team id=\"122831\">0</team><team id=\"128102\">14</team><team id=\"122868\">15</team><team id=\"122876\">0</team><team id=\"122818\">0</team><team id=\"122905\">0</team><team id=\"122835\">0</team><team id=\"122863\">0</team><team id=\"122885\">14</team><team id=\"122854\">0</team><team id=\"122869\">12</team><team id=\"122820\">13</team><team id=\"158646\">12</team><team id=\"122845\">0</team><team id=\"127733\">0</team><team id=\"122922\">0</team><team id=\"122...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=get_today_wagers&uid=i5rn5seernm40630672l8316473b1&langx=zh-cn&LS=g&selGtype=ALL&chk_cw=N&ts=&format=json&db_slow=N",
+    "status": 200,
+    "responseBody": "{\"code\":\"todaywagers\",\"amout_gold\":\"0\",\"wagers\":[],\"count\":0,\"pay_type\":1,\"ts\":\"\"}"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=right_menu&ver=2026-04-30-bug376_150&langx=zh-cn&uid=i5rn5seernm40630672l8316473b1",
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n\t<meta charset=\"UTF-8\">\n\t<title>right menu</title>\n\t<meta name='viewport' content='maximum-scale=1, width=device-width, user-scalable=no, minimum-scale=1.0, viewport-fit=cover'/>th=device-width, user-scalable=no, minimum-scale=1.0, viewport-fit=cover' />\n\t<script id=\"homeJS\">\nfunction Util(_win,_dom){var _self=this;var win=_win;var dom=_dom;var parentClass;var config_set;var LS;var fixY=15;_self.init=function(){};_self.setParentclass=function(_parentclass){parentClass=_parentclass;LS=parentClass.getThis(\"LS\");config_set=parentClass.getThis(\"config_set\")};_self.getThis=function(varible){return eval(varible)};_self.addEvent=function(targetObj,eventName,fun,parObj){try{var retFun=function(e){fun(e,parObj)};if(targetObj.eventName==null)targetObj.eventName=new Array;else _self.removeEvent(targetObj,\neventName);targetObj.eventName[eventName]=retFun;targetObj.addEventListener(eventName,retFun,false)}catch(ex){try{targetObj.attachEvent(\"on\"+eventName,re...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=messageget&ver=2026-04-30-bug376_150&username=cabx100&uid=i5rn5seernm40630672l8316473b1&langx=zh-cn&select_date=-4&t_important=3",
+    "status": 200,
+    "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><serverresponse><systime>2026-05-05</systime><counts>N</counts><Impcount>Y</Impcount></serverresponse>"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=mem_online&uid=i5rn5seernm40630672l8316473b1&ver=2026-04-30-bug376_150&langx=zh-cn",
+    "status": 200,
+    "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><serverresponse sip='72.52'><msg></msg><systemtime>2026-05-05 04:27:23</systemtime><systimestamp>1777926443</systimestamp></serverresponse>"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=get_league_count&uid=i5rn5seernm40630672l8316473b1&ver=2026-04-30-bug376_150&langx=zh-cn&sorttype=league&date=ALL&ltype=3&mode=home&ts=1777969642915",
+    "status": 200,
+    "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><serverresponse sip='174.6'><code>601</code><game id = 'FT'><gtype>FT</gtype><FT_FANTASY_count>7</FT_FANTASY_count><P3_RB_count>9</P3_RB_count><NEXT6_count>25</NEXT6_count><HOT_count>24</HOT_count><FU_FANTASY_count>0</FU_FANTASY_count><FU_count>419</FU_count><NEXT1_count>5</NEXT1_count><P3_FT_count>99</P3_FT_count><P3_count>527</P3_count><FT_count>99</FT_count><MIX_count>108</MIX_count><RB_count>9</RB_count><FS_FT_count>0</FS_FT_count><FS_FU_count>184</FS_FU_count><P3_FU_count>419</P3_FU_count></game><game id = 'TT'><gtype>TT</gtype><NEXT6_count>0</NEXT6_count><HOT_count>0</HOT_count><FU_count>0</FU_count><NEXT1_count>0</NEXT1_count><P3_count>0</P3_count><FT_count>0</FT_count><RB_count>6</RB_count><MIX_count>6</MIX_count><FS_FU_count>0</FS_FU_count><FS_FT_count>0</FS_FT_count><P3_FU_count>0</P3_FU_count></game><game id = 'OP'><gtype>OP</gtype><NEXT6_count>4</NEXT6_count><HOT_count>1</HOT_count><FU_count>12</FU_count><NEXT1_count>1</NEXT1_count><P3_...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=get_member_data&uid=i5rn5seernm40630672l8316473b1&ver=2026-04-30-bug376_150&langx=zh-cn&change=all",
+    "status": 200,
+    "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><serverresponse><code>get_all_data</code><enable>Y</enable><pay_type>1</pay_type><currency>RMB</currency><maxcredit>1</maxcredit><cash>0.00</cash></serverresponse>"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=service_mainget&ver=2026-04-30-bug376_150&&langx=zh-cn&uid=i5rn5seernm40630672l8316473b1&login=Y",
+    "status": null,
+    "responseBody": null
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=announcement&ver=2026-04-30-bug376_150&langx=zh-cn&uid=i5rn5seernm40630672l8316473b1",
+    "status": 200,
+    "responseBody": "<!DOCTYPE html>\n<html>\n\t<head>\n\t\t<meta http-equiv=\"Content-type\" content=\"text/html; charset=UTF-8\">\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover\">\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"ie=edge\">\n\t\t<script>\ntop.ver = '2026-04-30-bug376_150';\nfunction announcement(_win,_dom,_post){var _self=this;var win=_win;var dom=_dom;var postHash=_post;var parentClass;var eventHandler=new Object;var util;var LS;var notice_ver=\"202404\";var ann_sw=\"N\";var _mc=new Object;var classname=\"announcement\";var myhash={};var timetype=\"sysTime\";var config_set=new win.config_set;var msg_id=\"\";_self.init=function(){config_set.init();document.getElementById(\"body_show\").classList.add(\"scroll_lock\");parentClass.dispatchEvent(\"showLoading\",{\"isShow\":false});document.getElementById(\"home_show\").removeAttribute(\"style\");\nif(document.getElementById(\"home_touch_div_320\"))document.getElementById(\"home_touch_div_320\").classList.remove(\"sideshow_hide\")...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=service_mainget&ver=2026-04-30-bug376_150&&langx=zh-cn&uid=i5rn5seernm40630672l8316473b1&login=Y",
+    "status": 200,
+    "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><serverresponse><code>619</code><urgent_sw>N</urgent_sw><emergency_sw>N</emergency_sw><maintain_sw>N</maintain_sw><maintain_time>2026-04-30 13:00:00~15:00:00</maintain_time><clean_data_sw>N</clean_data_sw><clean_data_time>12:50:00</clean_data_time><isException>N</isException><myGame_sw>Y</myGame_sw><mem_force_2FA_sw>N</mem_force_2FA_sw><mem_2FA_sw>Y</mem_2FA_sw><forecast_sw>Y</forecast_sw><now_time>2026-05-05 04:27:25</now_time><sleepLevel>2</sleepLevel><gmt>-4</gmt></serverresponse>"
+  },
+  {
+    "url": "https://m407.mos077.com/iovation/vindex.php",
+    "method": "POST",
+    "body": "blackbox=04005UPM6rDDCwuVebKatfMjIJ6TxVeUo959jsJ6g9rxZVXGDTmdwvaQ7FEjOVkp3YP4595Ml3lqPJJi899Q%2FgSbZmTmOqLA3SnRyaZsZJ4vNGCAgSpXUZmz%2Fiw6wjXXZ99a3yMxu%2FKro5CYce0rXdPzLuR4Zye4m2BD8VWo4o1%2F6JR2gDXqX%40SceFdEzbEySVr1%2FH5G7uZO%40s1esv7xiRPdCvYD%40RBIBxdHzFdn7SdQVgJu70HEkILrQf6a%409aA%40eta016MDWI9FIyNWaFZOKiinc0XRTItYnO2Tn3ScfrBfYTJpmxkni80YICBKldRmbP%40LDrCNddn31rfIzG78qujkJhx7Std0%2FMu5HhnJ7ibYEPvUSbJ%40Ltz3R3%401lLYqHZEmMIuxzZ15HRs%2FhX68NQumsO0yHdap4cXHTR8Hi4VvQN%2FKbChOEJ6Z3Sd%403cQQ5uQNgkfB...(截断)",
+    "status": 200,
+    "responseBody": "\n<html>  \n <head>  \n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">  \n  <title> exec main function </title>  \n </head>\n <body>  \n    <script type=\"text/javascript\">\n\ttry{\n        top.blackbox = '04005UPM6rDDCwuVebKatfMjIJ6TxVeUo959jsJ6g9rxZVXGDTmdwvaQ7FEjOVkp3YP4595Ml3lqPJJi899Q/gSbZmTmOqLA3SnRyaZsZJ4vNGCAgSpXUZmz/iw6wjXXZ99a3yMxu/Kro5CYce0rXdPzLuR4Zye4m2BD8VWo4o1/6JR2gDXqX@SceFdEzbEySVr1/H5G7uZO@s1esv7xiRPdCvYD@RBIBxdHzFdn7SdQVgJu70HEkILrQf6a@9aA@eta016MDWI9FIyNWaFZOKiinc0XRTItYnO2Tn3ScfrBfYTJpmxkni80YICBKldRmbP@LDrCNddn31rfIzG78qujkJhx7Std0/Mu5HhnJ7ibYEPvUSbJ@Ltz3R3@1lLYqHZEmMIuxzZ15HRs/hX68NQumsO0yHdap4cXHTR8Hi4VvQN/KbChOEJ6Z3Sd@3cQQ5uQNgkfBf1FVTeLoiSptVZTjkN13n2vmAeyue@B4M2wkqI603mnG1d3lITh1KH71MCiVFoAhenj8D5OSKeu3ER99O1sRoFJwLN@kuN7pHlNT@U9GC17jlnhcysWvqTKCrrf6Yf0/pTJUUwNu4MVy/aYvwydKgnOIDKXq4HnEqNOos1c6njJgQh/4vXJiqy0MXMQOThNipDmXv9I185O@yC2f3lLEO0Tay66NZEyiLNePemJKSIdwO9O5ZtntuUkG6NTXQtczyHu3NoGLDM4fZkS@HhVKFtj4RUEzX0hM3tAJxtauODchk2WrH2LOmVQKLUd6c6@kxFUVlr...(截断)"
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=service_mainget&ver=2026-04-30-bug376_150&&langx=zh-cn&uid=i5rn5seernm40630672l8316473b1&login=Y",
+    "status": null,
+    "responseBody": null
+  },
+  {
+    "url": "https://m407.mos077.com/transform.php?ver=2026-04-30-bug376_150",
+    "method": "POST",
+    "body": "p=get_league_count&uid=i5rn5seernm40630672l8316473b1&ver=2026-04-30-bug376_150&langx=zh-cn&sorttype=league&date=ALL&mode=header&ts=1777969645481&ltype=3&showtype=today",
+    "status": null,
+    "responseBody": null
+  }
+]

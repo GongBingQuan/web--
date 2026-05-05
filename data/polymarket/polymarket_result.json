@@ -1,0 +1,24 @@
+{
+  "url": "https://polymarket.com/zh/sports/live",
+  "title": "体育实时预测市场和赔率 2026 | Polymarket",
+  "nextBuildId": "build-TfctsWXpff2fKS",
+  "apiCount": 251,
+  "gammaCount": 1,
+  "wsCount": 0,
+  "cookieCount": 18,
+  "domains": [
+    "polymarket.com",
+    "s3-us-west-2.amazonaws.com",
+    "sc-static.net",
+    "polymarket-upload.s3.us-east-2.amazonaws.com",
+    "auth.magic.link",
+    "",
+    "gamma-api.polymarket.com",
+    "clob.polymarket.com",
+    "www.google.com",
+    "www.google-analytics.com",
+    "rp.liadm.com",
+    "googleads.g.doubleclick.net",
+    "www.google.com.hk"
+  ]
+}
