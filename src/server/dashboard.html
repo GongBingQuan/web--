@@ -92,6 +92,12 @@ tr.arb-row{border-left:3px solid #ffd700}
 <div class="filter-bar">
   <button class="filter-btn active" onclick="setFilter('all',this)">全部</button>
   <button class="filter-btn" onclick="setFilter('arb',this)">套利空间 <span id="arbCount" style="color:#ffd700">0</span></button>
+  <span style="flex:1"></span>
+  <span style="color:#888;font-size:12px;margin-right:8px">赔率格式</span>
+  <button class="filter-btn active" data-format="price" onclick="setOddsFormat('price',this)">概率</button>
+  <button class="filter-btn" data-format="decimal" onclick="setOddsFormat('decimal',this)">小数</button>
+  <button class="filter-btn" data-format="american" onclick="setOddsFormat('american',this)">美式</button>
+  <button class="filter-btn" data-format="fractional" onclick="setOddsFormat('fractional',this)">分数</button>
 </div>
 
 <div class="content">
@@ -114,7 +120,56 @@ tr.arb-row{border-left:3px solid #ffd700}
 let ws = null;
 let allMatches = [];
 let currentFilter = 'all';
+let currentOddsFormat = 'price';
 let scripts = {};
+
+function probToDecimal(p) {
+  if (p == null || p <= 0) return null;
+  return (1 / p);
+}
+
+function probToAmerican(p) {
+  if (p == null || p <= 0) return null;
+  if (p >= 0.5) return Math.round(-100 * p / (1 - p));
+  return Math.round(100 * (1 - p) / p);
+}
+
+function probToFractional(p) {
+  if (p == null || p <= 0) return null;
+  let num = Math.round((1 - p) * 10000);
+  let den = Math.round(p * 10000);
+  let a = num, b = den;
+  while (b) { [a, b] = [b, a % b]; }
+  return (num / a) + '/' + (den / a);
+}
+
+function formatOddsVal(p, format) {
+  if (p == null) return '-';
+  switch (format) {
+    case 'decimal': {
+      const d = probToDecimal(p);
+      return d != null ? d.toFixed(2) : '-';
+    }
+    case 'american': {
+      const a = probToAmerican(p);
+      return a != null ? (a > 0 ? '+' + a : '' + a) : '-';
+    }
+    case 'fractional': {
+      const f = probToFractional(p);
+      return f != null ? f : '-';
+    }
+    case 'price':
+    default:
+      return p.toFixed(3);
+  }
+}
+
+function setOddsFormat(fmt, btn) {
+  currentOddsFormat = fmt;
+  document.querySelectorAll('[data-format]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTable(currentFilter);
+}
 
 function connectWS() {
   const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -246,9 +301,9 @@ function renderTable(filter) {
   let filtered = allMatches;
   if (filter === 'arb') {
     filtered = allMatches.filter(m => {
-      const r1 = m['队1反'], r2 = m['队2反'];
-      const draw = m['平赔率'] ? 1 / m['平赔率'] : 0;
-      return r1 && r2 && (r1 + r2 + draw) < 1;
+      const p1 = m['队1赔率'], p2 = m['队2赔率'];
+      const pd = m['平赔率'] || 0;
+      return p1 !== null && p2 !== null && (p1 + pd + p2) < 1;
     });
   }
 
@@ -271,9 +326,9 @@ function renderTable(filter) {
 
     const t1 = m['队1'] || '-';
     const t2 = m['队2'] || '-';
-    const o1 = m['队1赔率'] != null ? m['队1赔率'].toFixed(2) : '-';
-    const od = m['平赔率'] != null ? m['平赔率'].toFixed(2) : '-';
-    const o2 = m['队2赔率'] != null ? m['队2赔率'].toFixed(2) : '-';
+    const o1 = m['队1赔率'] != null ? formatOddsVal(m['队1赔率'], currentOddsFormat) : '-';
+    const od = m['平赔率'] != null ? formatOddsVal(m['平赔率'], currentOddsFormat) : '-';
+    const o2 = m['队2赔率'] != null ? formatOddsVal(m['队2赔率'], currentOddsFormat) : '-';
     const r1 = m['队1反'] != null ? m['队1反'].toFixed(4) : '-';
     const r2 = m['队2反'] != null ? m['队2反'].toFixed(4) : '-';
     const time = m['比赛时间'] || '-';

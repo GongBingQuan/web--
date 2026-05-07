@@ -1,4 +1,5 @@
 const { Match, calcReverse } = require('./match-model');
+const zlib = require('zlib');
 
 class PolymarketParser {
   constructor() {
@@ -263,11 +264,10 @@ class PolymarketParser {
     if (!match || !trade) return false;
     const price = typeof trade.price === 'number' ? trade.price : parseFloat(trade.price);
     if (isNaN(price) || price <= 0) return false;
-    const odds = parseFloat((1 / price).toFixed(2));
     if (trade.outcomeIndex === 0) {
-      match.oddsTeam1 = odds;
+      match.oddsTeam1 = price;
     } else if (trade.outcomeIndex === 1) {
-      match.oddsTeam2 = odds;
+      match.oddsTeam2 = price;
     }
     match.updatedAt = Date.now();
     return true;
@@ -281,7 +281,7 @@ class PolymarketParser {
         return p > max ? p : max;
       }, 0);
       if (bestBid > 0) {
-        match.oddsTeam1 = parseFloat((1 / bestBid).toFixed(2));
+        match.oddsTeam1 = bestBid;
       }
     }
     if (orderBook.asks && orderBook.asks.length > 0) {
@@ -290,7 +290,7 @@ class PolymarketParser {
         return p < min ? p : min;
       }, Infinity);
       if (bestAsk < Infinity) {
-        match.oddsTeam2 = parseFloat((1 / bestAsk).toFixed(2));
+        match.oddsTeam2 = bestAsk;
       }
     }
     match.updatedAt = Date.now();
@@ -403,8 +403,8 @@ class PolymarketParser {
           team2: teams.team2,
           team1Icon: market.icon || market.image || '',
           team2Icon: '',
-          oddsTeam1: yesPrice ? parseFloat((1 / yesPrice).toFixed(2)) : null,
-          oddsTeam2: noPrice ? parseFloat((1 / noPrice).toFixed(2)) : null,
+          oddsTeam1: yesPrice !== null && yesPrice > 0 ? yesPrice : null,
+          oddsTeam2: noPrice !== null && noPrice > 0 ? noPrice : null,
           oddsDraw: null,
           matchTime: market.endDateIso || market.endDate || '',
           source: 'polymarket',
@@ -412,13 +412,16 @@ class PolymarketParser {
       }
 
       if (outcomes.length === 3) {
+        const p0 = parseFloat(prices[0]);
+        const p1 = parseFloat(prices[1]);
+        const p2 = parseFloat(prices[2]);
         return new Match({
           league: league || 'Polymarket',
           team1: outcomes[0],
           team2: outcomes[2],
-          oddsTeam1: prices[0] ? parseFloat((1 / parseFloat(prices[0])).toFixed(2)) : null,
-          oddsDraw: prices[1] ? parseFloat((1 / parseFloat(prices[1])).toFixed(2)) : null,
-          oddsTeam2: prices[2] ? parseFloat((1 / parseFloat(prices[2])).toFixed(2)) : null,
+          oddsTeam1: !isNaN(p0) && p0 > 0 ? p0 : null,
+          oddsDraw: !isNaN(p1) && p1 > 0 ? p1 : null,
+          oddsTeam2: !isNaN(p2) && p2 > 0 ? p2 : null,
           matchTime: market.endDateIso || market.endDate || '',
           source: 'polymarket',
         });
@@ -475,8 +478,8 @@ class PolymarketParser {
           if (prices.length >= 2) {
             const p1 = parseFloat(prices[0]);
             const p2 = parseFloat(prices[prices.length - 1]);
-            match.oddsTeam1 = p1 > 0 ? parseFloat((1 / p1).toFixed(2)) : null;
-            match.oddsTeam2 = p2 > 0 ? parseFloat((1 / p2).toFixed(2)) : null;
+            match.oddsTeam1 = p1 > 0 ? p1 : null;
+            match.oddsTeam2 = p2 > 0 ? p2 : null;
           }
         }
 
@@ -485,6 +488,150 @@ class PolymarketParser {
     }
 
     return matches;
+  }
+
+  _decompressState(compressed) {
+    if (!compressed || typeof compressed !== 'string') return null;
+    try {
+      const urlSafe = compressed.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = (4 - urlSafe.length % 4) % 4;
+      const b64 = pad > 0 ? urlSafe + '='.repeat(pad) : urlSafe;
+      const buf = Buffer.from(b64, 'base64');
+      const decoded = zlib.inflateSync(buf).toString('utf-8');
+      return JSON.parse(decoded);
+    } catch (e) {
+      try {
+        const LZString = require('lz-string');
+        const decoded = LZString.decompressFromEncodedURIComponent(compressed);
+        if (decoded) return JSON.parse(decoded);
+      } catch {}
+      return null;
+    }
+  }
+
+  _searchState(obj, path, cb, depth = 0) {
+    if (!obj || typeof obj !== 'object' || depth > 20) return;
+    try {
+      cb(obj, path);
+      if (Array.isArray(obj)) {
+        for (let i = 0; i < obj.length; i++) {
+          if (obj[i] && typeof obj[i] === 'object') {
+            this._searchState(obj[i], `${path}[${i}]`, cb, depth + 1);
+          }
+        }
+      } else {
+        for (const [key, val] of Object.entries(obj)) {
+          if (val && typeof val === 'object') {
+            this._searchState(val, `${path}.${key}`, cb, depth + 1);
+          }
+        }
+      }
+    } catch {}
+  }
+
+  _buildCLOBPriceMap(allReqs) {
+    const lastPrices = {};
+    const bookPrices = {};
+    for (const r of allReqs) {
+      if (!r.url || !r.url.includes('clob')) continue;
+      try {
+        const body = r.response?.body || r.responseBody || '';
+        if (!body || body.length < 10) continue;
+        const data = JSON.parse(body);
+
+        if (r.url.includes('last-trades-prices') && Array.isArray(data)) {
+          for (const entry of data) {
+            if (entry.token_id && entry.price) {
+              lastPrices[entry.token_id] = parseFloat(entry.price);
+            }
+          }
+        }
+
+        if (r.url.includes('/books') && !r.url.includes('last-trades') && Array.isArray(data)) {
+          for (const book of data) {
+            if (!book.asset_id) continue;
+            let bestAsk = Infinity;
+            let bestBid = 0;
+            if (book.asks) {
+              for (const a of book.asks) {
+                const p = parseFloat(a.price);
+                if (!isNaN(p) && p > 0 && p < bestAsk) bestAsk = p;
+              }
+            }
+            if (book.bids) {
+              for (const b of book.bids) {
+                const p = parseFloat(b.price);
+                if (!isNaN(p) && p > bestBid) bestBid = p;
+              }
+            }
+            if (bestAsk < 1) bookPrices[book.asset_id] = bookPrices[book.asset_id] || {};
+            if (bestBid > 0) bookPrices[book.asset_id] = bookPrices[book.asset_id] || {};
+            if (bestAsk < 1) bookPrices[book.asset_id].ask = bestAsk;
+            if (bestBid > 0) bookPrices[book.asset_id].bid = bestBid;
+          }
+        }
+      } catch {}
+    }
+    return { lastPrices, bookPrices };
+  }
+
+  injectCLOBPrices(allReqs, compressedState) {
+    if (!compressedState || !allReqs) return 0;
+
+    const state = this._decompressState(compressedState);
+    if (!state) {
+      console.log(JSON.stringify({ level: 'WARN', timestamp: new Date().toISOString(), message: 'CLOB价格注入: 无法解压 initialState' }));
+      return 0;
+    }
+
+    const events = state.events;
+    if (!events || typeof events !== 'object') {
+      console.log(JSON.stringify({ level: 'WARN', timestamp: new Date().toISOString(), message: 'CLOB价格注入: state 中无 events 数据' }));
+      return 0;
+    }
+
+    let updatedCount = 0;
+
+    for (const [matchKey, match] of Object.entries(this._eventSlugMap)) {
+      if (!match || !match.id) continue;
+
+      const slug = match.id;
+      const eventData = events[slug];
+      if (!eventData || !eventData.markets || !Array.isArray(eventData.markets)) continue;
+
+      for (const market of eventData.markets) {
+        if (!market.outcomePrices || !Array.isArray(market.outcomePrices)) continue;
+
+        const rawPrice = parseFloat(market.outcomePrices[0]);
+        if (isNaN(rawPrice) || rawPrice <= 0 || rawPrice >= 1) continue;
+
+        const marketType = (market.negRiskSportsMarketType || '').toLowerCase();
+
+        if (marketType === 'home') {
+          match.oddsTeam1 = rawPrice;
+        } else if (marketType === 'draw') {
+          match.oddsDraw = rawPrice;
+        } else if (marketType === 'away') {
+          match.oddsTeam2 = rawPrice;
+        }
+        match.updatedAt = Date.now();
+      }
+
+      if (match.oddsTeam1 !== null || match.oddsTeam2 !== null) {
+        match.reverseOddsTeam1 = match.oddsTeam1;
+        match.reverseOddsTeam2 = match.oddsTeam2;
+        updatedCount++;
+        if (match.oddsDraw !== null) updatedCount++;
+      }
+    }
+
+    console.log(JSON.stringify({
+      level: 'INFO', timestamp: new Date().toISOString(),
+      message: '注入赔率',
+      data: { totalMatches: Object.keys(this._eventSlugMap).length, updatedMatches: updatedCount },
+    }));
+
+    return updatedCount;
   }
 }
 

@@ -2,23 +2,15 @@
   "url": "https://polymarket.com/zh/sports/soccer/games",
   "title": "Soccer实时预测市场和赔率 2026 | Polymarket",
   "nextBuildId": "build-TfctsWXpff2fKS",
-  "apiCount": 176,
+  "apiCount": 14,
   "gammaCount": 2,
   "wsCount": 0,
-  "cookieCount": 41,
+  "cookieCount": 40,
   "domains": [
     "polymarket.com",
-    "s3-us-west-2.amazonaws.com",
-    "sc-static.net",
-    "b-code.liadm.com",
-    "rp.liadm.com",
-    "auth.magic.link",
-    "pro.ip-api.com",
-    "a.usbrowserspeed.com",
-    "app.launchdarkly.com",
-    "events.launchdarkly.com",
     "gamma-api.polymarket.com",
     "clob.polymarket.com",
-    "analytics.tiktok.com"
+    "analytics.tiktok.com",
+    "auth.magic.link"
   ]
 }

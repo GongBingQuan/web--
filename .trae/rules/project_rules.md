@@ -15,6 +15,9 @@
 ## 日志规范
 - logs 包含了浏览器请求日。开发功能时，查阅日志，从日志中提取数据，做成通用模版。
 
+## 调试参考
+- `docs/polymarket-debug.md` — Polymarket 数据链路、state 结构、常用调试方法
+
 ## Cookie 安全
 日志/报错不得输出 Cookie 原始数据；调试仅展示摘要（键名/长度）
 

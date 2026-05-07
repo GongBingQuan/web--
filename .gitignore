@@ -4,4 +4,4 @@ data/
 # 日志目录
 logs/
 
-node_modules
+node_modules/

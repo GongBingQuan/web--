@@ -86,8 +86,8 @@ class ScraperEngine {
     try { fs.mkdirSync(logDir, { recursive: true }); } catch {}
     const ts = new Date().toISOString().replace(/[:-]/g, '').replace(/[T.]/g, '_');
     const dumpFile = path.join(logDir, `network_${scriptName}_${ts}.ndjson`);
-    const tradesFile = path.join(dataDir, 'ws_trades.ndjson');
-    const scoresFile = path.join(dataDir, 'ws_scores.ndjson');
+    const tradesFile = path.join(dataDir, 'live', 'ws_trades.ndjson');
+    const scoresFile = path.join(dataDir, 'live', 'ws_scores.ndjson');
 
     if (preLoaded) {
       if (preLoaded.config.httpFilter) {

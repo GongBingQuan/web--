@@ -1,6 +1,7 @@
 const { DataCleaner } = require('../cleaner/index');
 const { Mos077Parser } = require('../cleaner/mos077-parser');
 const { Match } = require('../cleaner/match-model');
+const { saveStandardOutputs } = require('../utils/script-utils');
 
 const WAIT_INPUT = 200;
 const WAIT_SHORT = 300;
@@ -16,7 +17,7 @@ let _state = null;
 
 module.exports = {
   config: {
-    name: 'mos077-login',
+    name: 'mos077',
     url: HOME_BASE,
     waitUntil: 'networkidle',
     collectCookies: true,
@@ -189,9 +190,12 @@ module.exports = {
       cookieCount: allCookies.length,
     };
 
-    writer.saveJSON('login_result.json', loginData, 'mos077');
-    writer.saveJSON('cookies.json', allCookies, 'mos077');
-    writer.saveRequests(allReqs, 'mos077');
+    saveStandardOutputs(writer, 'mos077', {
+      result: loginData,
+      resultName: 'login_result.json',
+      cookies: allCookies,
+      requests: allReqs,
+    });
     writer.append('login_audit', `mid=${_state.mid} uid=${_state.uid} success=${_state.loginSuccess} matches=${_state.matchCount} cookies=${allCookies.length}`);
 
     return loginData;

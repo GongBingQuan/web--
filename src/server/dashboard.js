@@ -53,11 +53,11 @@ class DashboardServer {
   _detectArbitrage(matches) {
     const results = [];
     for (const m of matches) {
-      const r1 = m.reverseOddsTeam1;
-      const rd = m.oddsDraw ? 1 / m.oddsDraw : null;
-      const r2 = m.reverseOddsTeam2;
-      if (r1 && r2) {
-        const sum = r1 + r2 + (rd || 0);
+      const p1 = m.oddsTeam1;
+      const pd = m.oddsDraw;
+      const p2 = m.oddsTeam2;
+      if (p1 !== null && p2 !== null) {
+        const sum = p1 + (pd || 0) + p2;
         if (sum < 1) {
           results.push({
             id: m.id,

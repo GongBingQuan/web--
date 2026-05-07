@@ -1,5 +1,6 @@
 const { DataCleaner } = require('../cleaner/index');
 const { PolymarketParser } = require('../cleaner/polymarket-parser');
+const { groupRequestsByDomain, logApiRequests, extractWsUrls, saveStandardOutputs } = require('../utils/script-utils');
 
 // ============================================================
 // 数据来源总览 (Polymarket 体育赛事赔率)
@@ -45,7 +46,7 @@ const GAMMA_URL_LEN = 100;
 
 module.exports = {
   config: {
-    name: 'polymarket-sports',
+    name: 'polymarket',
     url: 'https://polymarket.com/zh/sports/soccer/games',
     waitUntil: 'domcontentloaded',
     collectCookies: true,
@@ -64,6 +65,7 @@ module.exports = {
   async execute(ctx) {
     const { page, http, cookies, capture, writer, logger } = ctx;
     const cleaner = new DataCleaner();
+    const parser = ctx.engineParser || new PolymarketParser();
 
     logger.info('页面已加载', { url: page.url() });
     await page.waitForTimeout(WAIT_INITIAL);
@@ -103,7 +105,7 @@ module.exports = {
             if (Array.isArray(stateData)) {
               const first = stateData[0];
               if (first && typeof first === 'object') {
-                querySamples[key] = `Array(${stateData.length}) keys:${Object.keys(first).slice(0,6).join(',')}`;
+                querySamples[key] = `Array(${stateData.length}) keys:${Object.keys(first).slice(0, 6).join(',')}`;
               } else {
                 querySamples[key] = `Array(${stateData.length})[${typeof stateData[0]}]`;
               }
@@ -134,7 +136,7 @@ module.exports = {
 
           return {
             pagePropsKeys: Object.keys(pp),
-            initType: typeof pp.initialState + (typeof pp.initialState === 'string' ? `(${pp.initialState.substring(0,30)}...)` : ''),
+            initType: typeof pp.initialState + (typeof pp.initialState === 'string' ? `(${pp.initialState.substring(0, 30)}...)` : ''),
             querySamples,
             schemaTotalEvents: schemaEvents.length,
             schemaSample,
@@ -193,31 +195,7 @@ module.exports = {
 
     const allReqs = http.getAll();
     capture('API 请求总数', allReqs.length);
-
-    const apiGroups = {};
-    for (const r of allReqs) {
-      try {
-        const host = new URL(r.url).hostname;
-        if (!apiGroups[host]) apiGroups[host] = [];
-        apiGroups[host].push({
-          method: r.method,
-          url: r.url,
-          status: r.response?.status,
-          body: r.body ? r.body.substring(0, BODY_PREVIEW_LEN) : null,
-          responseBody: r.response?.body
-            ? (r.response.body.length > RESP_PREVIEW_LEN ? r.response.body.substring(0, RESP_PREVIEW_LEN) + '...' : r.response.body)
-            : null,
-        });
-      } catch {}
-    }
-    capture('API 分组', Object.keys(apiGroups));
-
-    for (const [host, reqs] of Object.entries(apiGroups)) {
-      logger.info(`域名: ${host}`, { 请求数: reqs.length });
-      for (const r of reqs.slice(0, 5)) {
-        logger.info(`  ${r.method} ${r.status} ${r.url.substring(0, URL_PREVIEW_LEN)}`);
-      }
-    }
+    logApiRequests(logger, allReqs);
 
     const gammaReqs = allReqs.filter(r => r.url.includes('gamma-api'));
     capture('Gamma API 请求数', gammaReqs.length);
@@ -231,13 +209,14 @@ module.exports = {
       }
     }
 
-    const wsUrls = allReqs.filter(r => r.url.startsWith('ws://') || r.url.startsWith('wss://'));
-    capture('WebSocket 连接', wsUrls.length);
-    if (wsUrls.length > 0) {
-      const wsDetail = wsUrls.map(u => ({ url: u.url.substring(0, 100), status: u.response?.status }));
-      capture('WS 连接详情', wsDetail);
-      logger.info('WS 连接', { connections: wsDetail });
+    const wsInfo = extractWsUrls(allReqs);
+    capture('WebSocket 连接', wsInfo.count);
+    if (wsInfo.urls.length > 0) {
+      capture('WS 连接详情', wsInfo.urls);
+      logger.info('WS 连接', { connections: wsInfo.urls });
     }
+
+    const compressedState = ssrData?.props?.pageProps?.initialState;
 
     const allCookies = await cookies.pull();
     capture('Cookie 数', allCookies.length);
@@ -248,15 +227,14 @@ module.exports = {
       nextBuildId: nextData?.buildId,
       apiCount: allReqs.length,
       gammaCount: gammaReqs.length,
-      wsCount: wsUrls.length,
+      wsCount: wsInfo.count,
       cookieCount: allCookies.length,
-      domains: Object.keys(apiGroups),
+      domains: Object.keys(groupRequestsByDomain(allReqs)),
     };
 
     logger.info('正在清洗赛事数据...');
     cleaner.processRequests(allReqs, 'polymarket');
 
-    const parser = ctx.engineParser || new PolymarketParser();
     let srMatchCount = 0;
     let gammaEventCount = 0;
 
@@ -269,6 +247,15 @@ module.exports = {
         const structured = parser.toStructuredJSON(cleaner.getMatches());
         const jsonPath = writer.saveJSON('matches.json', structured, 'polymarket');
         logger.info('结构化赛事数据已保存', { path: jsonPath });
+      }
+    }
+
+    if (compressedState && typeof compressedState === 'string' && compressedState.length > 100) {
+      const updated = parser.injectCLOBPrices(allReqs, compressedState);
+      if (updated > 0) {
+        logger.info('CLOB 价格注入完成', { updatedMatches: updated });
+      } else {
+        logger.info('CLOB 价格注入: 无匹配', { data: { compressedLen: compressedState.length, reqCount: allReqs.length } });
       }
     }
 
@@ -293,28 +280,35 @@ module.exports = {
             gammaEventCount += parsed.length;
           }
         }
-      } catch {}
+      } catch { }
     }
     if (gammaEventCount > 0) {
       logger.info('从 Gamma API 解析赛事', { count: gammaEventCount });
     }
 
-    const matches = cleaner.getMatches();
-    if (matches.length > 0) {
+    const parserMatches = Object.values(parser._eventSlugMap).filter(m => m && m.id && m.team1 && m.team2);
+    if (parserMatches.length > 0) {
+      const structured = parser.toStructuredJSON(parserMatches);
+      writer.saveJSON('matches.json', structured, 'polymarket');
       console.log(cleaner.render(`Polymarket 体育赛事赔率表`));
-      writer.saveJSON('matches.json', cleaner.toJSON(), 'polymarket');
+      logger.info('赛事数据已保存（含价格）', { count: parserMatches.length });
     } else {
-      logger.info('暂未解析到赛事数据，原始 API 请求已保存');
+      const matches = cleaner.getMatches();
+      if (matches.length > 0) {
+        console.log(cleaner.render(`Polymarket 体育赛事赔率表`));
+        writer.saveJSON('matches.json', cleaner.toJSON(), 'polymarket');
+      } else {
+        logger.info('暂未解析到赛事数据，原始 API 请求已保存');
+      }
     }
 
-    const resultPath = writer.saveJSON('polymarket_result.json', result, 'polymarket');
-    logger.info('结果已写入', { path: resultPath });
-
-    const apiPath = writer.saveRequests(allReqs, 'polymarket');
-    logger.info('API 请求已写入', { path: apiPath });
-
-    const cookiesPath = writer.saveJSON('cookies.json', allCookies, 'polymarket');
-    logger.info('Cookie 已写入', { path: cookiesPath });
+    saveStandardOutputs(writer, 'polymarket', {
+      result,
+      resultName: 'polymarket_result.json',
+      cookies: allCookies,
+      requests: allReqs,
+    });
+    logger.info('结果已写入', { 结果: 'polymarket_result.json', Cookie: 'cookies.json', 请求: 'requests/' });
 
     return result;
   },
@@ -322,9 +316,9 @@ module.exports = {
   onRequest(ctx, req) {
     const host = req.url.includes('gamma-api') ? 'GammaAPI'
       : req.url.includes('sports-api') ? 'SportsAPI'
-      : req.url.includes('data-api') ? 'DataAPI'
-      : req.url.includes('clob') ? 'CLOB'
-      : 'Other';
+        : req.url.includes('data-api') ? 'DataAPI'
+          : req.url.includes('clob') ? 'CLOB'
+            : 'Other';
 
     if (['GammaAPI', 'SportsAPI', 'DataAPI', 'CLOB'].includes(host)) {
       ctx.logger.info(`[${host}] ${req.method} ${req.url.substring(0, 180)}`);
