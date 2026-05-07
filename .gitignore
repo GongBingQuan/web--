@@ -1,0 +1,7 @@
+# 数据目录
+data/
+
+# 日志目录
+logs/
+
+node_modules

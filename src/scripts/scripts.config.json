@@ -1,9 +1,14 @@
 {
   "polymarket.js": {
     "enabled": true,
-    "proxy": "http://127.0.0.1:7890"
+    "proxy": "http://127.0.0.1:7890",
+    "width": 800,
+    "height": 1080
   },
   "login-mos077.js": {
-    "enabled": false
+    "enabled": true,
+    "proxy": "http://127.0.0.1:7890",
+    "width": 800,
+    "height": 800
   }
 }

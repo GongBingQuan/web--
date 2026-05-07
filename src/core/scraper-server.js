@@ -1,8 +1,7 @@
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('playwright');
-const { PageController } = require('./page-controller');
 const { ScriptRunner } = require('./script-runner');
+const { BrowserManager } = require('./browser-manager');
 
 class ScraperServer {
   constructor(options = {}) {
@@ -22,13 +21,91 @@ class ScraperServer {
       ...options,
     };
 
-    this._browsers = [];
     this._running = false;
     this._reporter = this._createDefaultReporter();
+    this._externalConfig = this._loadExternalConfig();
+    this._scriptChangeCallbacks = [];
+
+    this._browserManager = new BrowserManager();
+    this._browserManager.onChange((scriptName, state) => {
+      for (const cb of this._scriptChangeCallbacks) {
+        try { cb(scriptName, { ...state }); } catch {}
+      }
+    });
   }
 
   setReporter(reporter) {
     this._reporter = reporter;
+  }
+
+  onScriptChange(callback) {
+    this._scriptChangeCallbacks.push(callback);
+  }
+
+  _getScriptBrowserState(scriptName) {
+    return this._browserManager.getState(scriptName);
+  }
+
+  _loadExternalConfig() {
+    const configPath = path.join(this._options.scriptsDir, 'scripts.config.json');
+    if (!fs.existsSync(configPath)) return {};
+    try {
+      return JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+    } catch {
+      return {};
+    }
+  }
+
+  _loadScriptConfig(scriptPath) {
+    try {
+      delete require.cache[require.resolve(scriptPath)];
+      const mod = require(scriptPath);
+      return (mod && mod.config) ? mod.config : {};
+    } catch {
+      return {};
+    }
+  }
+
+  _resolveJobConfig(scriptName, runtimeOptions = {}) {
+    const scriptPath = path.resolve(this._options.scriptsDir, scriptName);
+    const scriptConfig = this._loadScriptConfig(scriptPath);
+    const external = this._externalConfig[scriptName] || {};
+
+    const merged = {
+      ...scriptConfig,
+      ...external,
+      ...runtimeOptions,
+    };
+
+    if (runtimeOptions.viewport) {
+      merged.viewport = runtimeOptions.viewport;
+    } else if (external.width || external.height) {
+      merged.viewport = {
+        width: external.width || merged.width || merged.viewport?.width || 1280,
+        height: external.height || merged.height || merged.viewport?.height || 800,
+      };
+    } else {
+      merged.viewport = merged.viewport || {
+        width: merged.width || 1280,
+        height: merged.height || 800,
+      };
+    }
+
+    if (runtimeOptions.proxy) {
+      merged.proxy = runtimeOptions.proxy;
+    } else if (external.proxy) {
+      merged.proxy = external.proxy;
+    }
+
+    if (runtimeOptions.url !== undefined) {
+      merged.url = runtimeOptions.url;
+    } else if (external.url) {
+      merged.url = external.url;
+    }
+
+    merged.enabled = external.enabled !== undefined ? external.enabled : (scriptConfig.enabled !== false);
+
+    return merged;
   }
 
   async start() {
@@ -41,7 +118,7 @@ class ScraperServer {
     this._printScriptList(scriptList);
   }
 
-  async _launchBrowser(proxy) {
+  _buildLaunchOptions(proxy) {
     const launchOptions = {
       headless: this._options.headless,
       args: [...this._options.args],
@@ -52,9 +129,7 @@ class ScraperServer {
       launchOptions.args.push('--proxy-server=' + finalProxy);
     }
 
-    const browser = await chromium.launch(launchOptions);
-    this._browsers.push(browser);
-    return browser;
+    return launchOptions;
   }
 
   async runScript(scriptName, options = {}) {
@@ -64,87 +139,132 @@ class ScraperServer {
       return null;
     }
 
+    const cfg = this._resolveJobConfig(scriptName, options);
     const label = path.basename(scriptName, '.js');
+    const targetUrl = cfg.url || undefined;
+    const proxy = cfg.proxy || null;
+    const viewport = cfg.viewport || { width: 1280, height: 800 };
+    const waitUntil = cfg.waitUntil || 'networkidle';
 
-    let scriptConfigUrl = '';
-    let scriptProxy = null;
-    let scriptWaitUntil = null;
-    try {
-      delete require.cache[require.resolve(scriptPath)];
-      const mod = require(scriptPath);
-      if (mod && mod.config) {
-        if (mod.config.url) scriptConfigUrl = mod.config.url;
-        if (mod.config.proxy) scriptProxy = mod.config.proxy;
-        if (mod.config.waitUntil) scriptWaitUntil = mod.config.waitUntil;
+    const existingPc = this._browserManager.getPageController(scriptName);
+    const alreadyOnTarget = existingPc && targetUrl && existingPc.getPage().url() === targetUrl;
+
+    let pageController;
+    if (alreadyOnTarget) {
+      pageController = existingPc;
+      this._reporter.system(`[${label}] 页面已在目标URL，无需重新打开`);
+      this._browserManager.setState(scriptName, { status: 'running', error: null });
+    } else {
+      const MAX_RETRIES = 3;
+      let lastError = null;
+
+      for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+        try {
+          if (attempt > 1) {
+            await this._browserManager.closeEntry(scriptName);
+          }
+
+          const { browser, isNew } = await this._browserManager.create(scriptName, this._buildLaunchOptions(proxy));
+
+          if (isNew) {
+            pageController = await this._browserManager.createPage(scriptName, {
+              httpFilter: options.blockFilter || null,
+              extraHeaders: options.extraHeaders || null,
+              timeout: cfg.timeout || 60000,
+              userAgent: options.userAgent,
+              viewport,
+            });
+
+            const version = await browser.version();
+            this._reporter.system(`[${label}] 浏览器已启动 (Chromium ${version})${proxy ? ` 代理: ${proxy}` : ''}`);
+
+            const http = pageController.http;
+            http.onLiveRequest((req) => {
+              this._reporter.request(label, req);
+            });
+            http.onLiveResponse(({ request: req, response: res }) => {
+              this._reporter.response(label, req, res);
+            });
+            http.onLiveRequestFailed(({ request: req, errorText }) => {
+              this._reporter.requestFailed(label, req, errorText);
+            });
+          } else {
+            pageController = this._browserManager.getPageController(scriptName);
+            this._reporter.system(`[${label}] 复用已有浏览器，正在重新执行脚本`);
+            this._browserManager.setState(scriptName, { status: 'running', error: null });
+          }
+
+          this._browserManager.setState(scriptName, { status: 'running' });
+
+          if (targetUrl) {
+            const currentUrl = pageController.getPage().url();
+            if (currentUrl !== targetUrl) {
+              this._reporter.system(`[${label}] 正在导航到: ${targetUrl}`);
+              await this._browserManager.navigate(scriptName, targetUrl, {
+                waitUntil,
+                timeout: cfg.timeout || 60000,
+              });
+            }
+
+            const navigatedUrl = pageController.getPage().url();
+            if (navigatedUrl === targetUrl) {
+              this._reporter.system(`[${label}] 页面已就绪: ${navigatedUrl}`);
+              lastError = null;
+              break;
+            } else {
+              lastError = new Error(`URL不匹配: 期望 ${targetUrl}, 实际 ${navigatedUrl}`);
+              this._reporter.warn(`[${label}] ${lastError.message}, 第${attempt}次重试...`);
+            }
+          } else {
+            lastError = null;
+            break;
+          }
+        } catch (err) {
+          lastError = err;
+          if (attempt < MAX_RETRIES) {
+            await this._browserManager.closeEntry(scriptName);
+            this._reporter.warn(`[${label}] 页面创建/导航失败: ${err.message}, 第${attempt}次重试...`);
+          }
+        }
       }
-    } catch {}
 
-    const targetUrl = options.url || scriptConfigUrl || undefined;
-    const proxy = options.proxy || scriptProxy;
-    const waitUntil = options.waitUntil || scriptWaitUntil || 'networkidle';
-
-    const browser = await this._launchBrowser(proxy);
-    const pageController = new PageController(browser);
+      if (lastError) {
+        const errMsg = `页面URL验证失败(已重试${MAX_RETRIES}次): ${lastError.message}`;
+        this._reporter.error(`[${label}] ${errMsg}`);
+        this._browserManager.setState(scriptName, { status: 'error', error: errMsg });
+        await this._browserManager.closeEntry(scriptName);
+        return { success: false, error: errMsg, script: scriptName };
+      }
+    }
 
     try {
-      await pageController.createPage({
-        httpFilter: options.blockFilter || null,
-        extraHeaders: options.extraHeaders || null,
-        timeout: options.timeout || 60000,
-        userAgent: options.userAgent,
-        viewport: options.viewport || { width: 1280, height: 800 },
-      });
-
-      const page = pageController.getPage();
-      const http = pageController.http;
-      const version = await browser.version();
-
-      this._reporter.system(`[${label}] 浏览器已启动 (Chromium ${version})${proxy ? ` 代理: ${proxy}` : ''}`);
-
-      http.onLiveRequest((req) => {
-        this._reporter.request(label, req);
-      });
-      http.onLiveResponse(({ request: req, response: res }) => {
-        this._reporter.response(label, req, res);
-      });
-      http.onLiveRequestFailed(({ request: req, errorText }) => {
-        this._reporter.requestFailed(label, req, errorText);
-      });
-
-      if (targetUrl) {
-        const httpFilter = options.httpFilter || null;
-        if (httpFilter) http.enable(page, httpFilter);
-
-        this._reporter.system(`[${label}] 正在导航到: ${targetUrl}`);
-
-        await pageController.navigate(targetUrl, {
-          waitUntil,
-          timeout: options.timeout || 60000,
-        });
-
-        this._reporter.system(`[${label}] 页面加载完成: ${page.url()}`);
-      }
 
       const runner = new ScriptRunner(pageController);
       const result = await runner.executeScript(scriptPath, {
         ...options,
         url: targetUrl,
+        viewport,
+      });
+
+      this._browserManager.setState(scriptName, {
+        status: result && result.success !== false ? 'completed' : 'error',
+        error: result && result.success === false ? (result.error || '执行出错') : null,
       });
 
       this._reporter.success(`[${label}] 脚本执行完成，浏览器保持打开，继续实时监听`);
 
       if (!options.keepAlive) {
-        await pageController.close();
-        await browser.close();
-        this._browsers = this._browsers.filter(b => b !== browser);
+        await this._browserManager.closeEntry(scriptName);
       }
 
       return result;
     } catch (err) {
       this._reporter.error(`[${label}] 执行失败: ${err.message}`);
-      try { await pageController.close(); } catch {}
-      try { await browser.close(); } catch {}
-      this._browsers = this._browsers.filter(b => b !== browser);
+      this._browserManager.setState(scriptName, {
+        status: 'error',
+        error: err.message,
+      });
+      await this._browserManager.closeEntry(scriptName);
       return { success: false, error: err.message, script: scriptName };
     }
   }
@@ -156,36 +276,17 @@ class ScraperServer {
       return [];
     }
 
-    let externalConfig = {};
-    const configPath = path.join(this._options.scriptsDir, 'scripts.config.json');
-    if (fs.existsSync(configPath)) {
-      try {
-        externalConfig = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
-      } catch {}
-    }
-
     const activeScripts = [];
     for (const name of scripts) {
-      const scriptPath = path.resolve(this._options.scriptsDir, name);
-      let enabled = true;
-      try {
-        delete require.cache[require.resolve(scriptPath)];
-        const mod = require(scriptPath);
-        const scriptConfig = mod && mod.config ? mod.config : {};
-        const external = externalConfig[name] || {};
-        enabled = external.enabled !== undefined ? external.enabled : (scriptConfig.enabled !== false);
-      } catch {
-        enabled = false;
-      }
-      if (enabled) {
+      const cfg = this._resolveJobConfig(name, options);
+      if (cfg.enabled) {
         activeScripts.push(name);
       } else {
         this._reporter.system(`  - ${name} (已禁用)`);
       }
     }
 
-    const url = options.url || '';
-    const label = url ? `全部脚本 → ${url}` : `全部脚本 (${activeScripts.length}个)`;
+    const label = options.url ? `全部脚本 → ${options.url}` : `全部脚本 (${activeScripts.length}个)`;
     this._reporter.system(`\n启动 ${activeScripts.length} 个脚本，每个独立浏览器窗口\n`);
 
     const startTime = Date.now();
@@ -193,13 +294,8 @@ class ScraperServer {
 
     for (const scriptName of activeScripts) {
       const runOpts = {};
-      if (url) runOpts.url = url;
+      if (options.url) runOpts.url = options.url;
       runOpts.keepAlive = true;
-
-      // 脚本级别代理
-      const external = externalConfig[scriptName] || {};
-      if (external.proxy) runOpts.proxy = external.proxy;
-
       promises.push(this.runScript(scriptName, runOpts));
     }
 
@@ -221,13 +317,43 @@ class ScraperServer {
     this._reporter.system(`已热重载: ${scriptName}`);
   }
 
+  async stopScript(scriptName) {
+    const state = this._browserManager.getState(scriptName);
+    if (state.status === 'idle' && !state.browserOpen) {
+      this._reporter.system(`[${scriptName}] 未运行，无需停止`);
+      return { success: false, error: '脚本未在运行' };
+    }
+
+    const label = path.basename(scriptName, '.js');
+    await this._browserManager.closeEntry(scriptName);
+    this._reporter.system(`[${label}] 浏览器已关闭`);
+
+    return { success: true, script: scriptName };
+  }
+
+  getScriptStates() {
+    const states = {};
+    const scripts = this._listScripts();
+    for (const name of scripts) {
+      const cfg = this._resolveJobConfig(name);
+      const browserState = this._browserManager.getState(name);
+      states[name] = {
+        enabled: cfg.enabled !== false,
+        name: cfg.name || path.basename(name, '.js'),
+        proxy: cfg.proxy || null,
+        url: cfg.url || '-',
+        ...browserState,
+      };
+    }
+    return states;
+  }
+
   stop() {
     this._running = false;
-    const count = this._browsers.length;
-    for (const browser of this._browsers) {
-      browser.close().catch(() => {});
-    }
-    this._browsers = [];
+    const count = this._browserManager.browserCount;
+
+    this._browserManager.closeAll();
+
     this._reporter.system(`已关闭 ${count} 个浏览器`);
   }
 
@@ -273,6 +399,7 @@ class ScraperServer {
         console.log(`  ✗ [${label}] 失败: ${req.url} - ${errorText}`);
       },
       success: (msg) => console.log(`  ✓ ${msg}`),
+      warn: (msg) => console.warn(`  ⚠ ${msg}`),
       error: (msg) => console.error(`  ✗ ${msg}`),
     };
   }
